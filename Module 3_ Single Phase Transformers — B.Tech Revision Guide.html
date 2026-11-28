@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Module 3: Single Phase Transformers — B.Tech 2nd Year Revision Notes</title>
+  <style>
+    /* ==========================================================================
+       1. EYE-SAFE DESIGN TOKENS & THEME VARIABLES
+       ========================================================================== */
+    :root {
+      --bg-page: #faf9f6;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f3f1ec;
+      --bg-formula: #f1f6f5;
+      --bg-sidebar: #f5f4f0;
+      --text-primary: #1e293b;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --accent-soft: rgba(15, 118, 110, 0.1);
+      --accent-secondary: #b45309;
+      --border: #e2e0d8;
+      --border-strong: #cbd5e1;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --svg-stroke: #1e293b;
+      --svg-accent: #0f766e;
+      --svg-warn: #b45309;
+      --svg-muted: #64748b;
+      --svg-fill: #ffffff;
+      --svg-core: #e2e8f0;
+      --base-font-size: 16.5px;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #141619;
+      --bg-surface: #1c1f24;
+      --bg-subtle: #232830;
+      --bg-formula: #182324;
+      --bg-sidebar: #181b20;
+      --text-primary: #e2e8f0;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #2dd4bf;
+      --accent-hover: #5eead4;
+      --accent-soft: rgba(45, 212, 191, 0.12);
+      --accent-secondary: #fbbf24;
+      --border: #2c323b;
+      --border-strong: #3e4653;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.38);
+      --svg-stroke: #e2e8f0;
+      --svg-accent: #2dd4bf;
+      --svg-warn: #fbbf24;
+      --svg-muted: #94a3b8;
+      --svg-fill: #1c1f24;
+      --svg-core: #2d3540;
+    }
+
+    /* ==========================================================================
+       2. RESET, TYPOGRAPHY & SEMANTIC MATH FORMATTING
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: var(--base-font-size);
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.72;
+      transition: background-color 0.22s ease, color 0.22s ease;
+      overflow-x: hidden;
+    }
+
+    h1, h2 {
+      font-family: Georgia, 'Times New Roman', serif;
+      color: var(--text-primary);
+      line-height: 1.28;
+      margin-top: 0;
+    }
+
+    h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.015em; }
+    h2 { font-size: 1.52rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--accent); }
+    h3 { font-size: 1.18rem; font-weight: 600; margin: 1.55rem 0 0.55rem; color: var(--text-primary); }
+    h4 { font-size: 1.02rem; font-weight: 600; margin: 1.1rem 0 0.4rem; }
+
+    p { margin: 0 0 0.95rem; }
+    ul, ol { margin: 0 0 1rem; padding-left: 1.4rem; }
+    li { margin-bottom: 0.45rem; }
+
+    /* Semantic Offline Math Styling */
+    .math {
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+      font-style: italic;
+      white-space: nowrap;
+    }
+    .math-rm {
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+      font-style: normal;
+    }
+    .vec {
+      display: inline-block;
+      border-top: 1.3px solid currentColor;
+      line-height: 0.95;
+      padding-top: 1px;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      font-size: 0.92em;
+      margin: 0 0.18em;
+      line-height: 1.15;
+    }
+    .frac > span:first-child {
+      border-bottom: 1.2px solid currentColor;
+      padding: 0 0.28em 2px;
+    }
+    .frac > span:last-child {
+      padding: 2px 0.28em 0;
+    }
+    .sqrt {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+    .sqrt-sign {
+      font-size: 1.15em;
+      margin-right: 1px;
+      font-style: normal;
+    }
+    .sqrt-body {
+      border-top: 1.2px solid currentColor;
+      padding: 1px 3px 0;
+    }
+
+    .eq-block {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+      font-size: 1.08rem;
+      padding: 0.35rem 0;
+      text-align: center;
+    }
+    .eq-num {
+      margin-left: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       3. STICKY TOP BAR & READING PROGRESS BAR
+       ========================================================================== */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: transparent;
+      z-index: 60;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.1s ease-out;
+    }
+
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.74rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .brand-title {
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: var(--text-primary);
+    }
+
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-control {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.42rem 0.72rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.18s ease;
+    }
+    .btn-control:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    [data-theme="dark"] .btn-primary {
+      color: #0f172a;
+      font-weight: 600;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+    }
+    [data-theme="dark"] .btn-primary:hover {
+      color: #0f172a;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    /* ==========================================================================
+       4. LAYOUT: SIDEBAR TOC + MAIN CONTENT
+       ========================================================================== */
+    .layout-wrapper {
+      display: grid;
+      grid-template-columns: 285px minmax(0, 1fr);
+      max-width: 1360px;
+      margin: 0 auto;
+      min-height: calc(100vh - 56px);
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 54px;
+      height: calc(100vh - 54px);
+      overflow-y: auto
