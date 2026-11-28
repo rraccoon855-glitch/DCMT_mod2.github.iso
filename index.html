@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Module 3: Single Phase Transformers — B.Tech 2nd Year Revision Notes</title>
+  <style>
+    /* ==========================================================================
+       1. EYE-SAFE DESIGN TOKENS & THEME VARIABLES
+       ========================================================================== */
+    :root {
+      --bg-page: #faf9f6;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f3f1ec;
+      --bg-formula: #f1f6f5;
+      --bg-sidebar: #f5f4f0;
+      --text-primary: #1e293b;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --accent-soft: rgba(15, 118, 110, 0.1);
+      --accent-secondary: #b45309;
+      --border: #e2e0d8;
+      --border-strong: #cbd5e1;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --svg-stroke: #1e293b;
+      --svg-accent: #0f766e;
+      --svg-warn: #b45309;
+      --svg-muted: #64748b;
+      --svg-fill: #ffffff;
+      --svg-core: #e2e8f0;
+      --base-font-size: 16.5px;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #141619;
+      --bg-surface: #1c1f24;
+      --bg-subtle: #232830;
+      --bg-formula: #182324;
+      --bg-sidebar: #181b20;
+      --text-primary: #e2e8f0;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #2dd4bf;
+      --accent-hover: #5eead4;
+      --accent-soft: rgba(45, 212, 191, 0.12);
+      --accent-secondary: #fbbf24;
+      --border: #2c323b;
+      --border-strong: #3e4653;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.38);
+      --svg-stroke: #e2e8f0;
+      --svg-accent: #2dd4bf;
+      --svg-warn: #fbbf24;
+      --svg-muted: #94a3b8;
+      --svg-fill: #1c1f24;
+      --svg-core: #2d3540;
+    }
+
+    /* ==========================================================================
+       2. RESET, TYPOGRAPHY & SEMANTIC MATH FORMATTING
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: var(--base-font-size);
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.72;
+      transition: background-color 0.22s ease, color 0.22s ease;
+      overflow-x: hidden;
+    }
+
+    h1, h2 {
+      font-family: Georgia, 'Times New Roman', serif;
+      color: var(--text-primary);
+      line-height: 1.28;
+      margin-top: 0;
+    }
+
+    h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.015em; }
+    h2 { font-size: 1.52rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--accent); }
+    h3 { font-size: 1.18rem; font-weight: 600; margin: 1.55rem 0 0.55rem; color: var(--text-primary); }
+    h4 { font-size: 1.02rem; font-weight: 600; margin: 1.1rem 0 0.4rem; }
+
+    p { margin: 0 0 0.95rem; }
+    ul, ol { margin: 0 0 1rem; padding-left: 1.4rem; }
+    li { margin-bottom: 0.45rem; }
+
+    /* Semantic Offline Math Styling */
+    .math {
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+      font-style: italic;
+      white-space: nowrap;
+    }
+    .math-rm {
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+      font-style: normal;
+    }
+    .vec {
+      display: inline-block;
+      border-top: 1.3px solid currentColor;
+      line-height: 0.95;
+      padding-top: 1px;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      font-size: 0.92em;
+      margin: 0 0.18em;
+      line-height: 1.15;
+    }
+    .frac > span:first-child {
+      border-bottom: 1.2px solid currentColor;
+      padding: 0 0.28em 2px;
+    }
+    .frac > span:last-child {
+      padding: 2px 0.28em 0;
+    }
+    .sqrt {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+    .sqrt-sign {
+      font-size: 1.15em;
+      margin-right: 1px;
+      font-style: normal;
+    }
+    .sqrt-body {
+      border-top: 1.2px solid currentColor;
+      padding: 1px 3px 0;
+    }
+
+    .eq-block {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+      font-size: 1.08rem;
+      padding: 0.35rem 0;
+      text-align: center;
+    }
+    .eq-num {
+      margin-left: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       3. STICKY TOP BAR & READING PROGRESS BAR
+       ========================================================================== */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: transparent;
+      z-index: 60;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.1s ease-out;
+    }
+
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.74rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .brand-title {
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: var(--text-primary);
+    }
+
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-control {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.42rem 0.72rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.18s ease;
+    }
+    .btn-control:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    [data-theme="dark"] .btn-primary {
+      color: #0f172a;
+      font-weight: 600;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+    }
+    [data-theme="dark"] .btn-primary:hover {
+      color: #0f172a;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    /* ==========================================================================
+       4. LAYOUT: SIDEBAR TOC + MAIN CONTENT
+       ========================================================================== */
+    .layout-wrapper {
+      display: grid;
+      grid-template-columns: 285px minmax(0, 1fr);
+      max-width: 1360px;
+      margin: 0 auto;
+      min-height: calc(100vh - 56px);
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 54px;
+      height: calc(100vh - 54px);
+      overflow-y: auto;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      padding: 1.25rem 1rem;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      outline: none;
+    }
+    .search-box:focus {
+      border-color: var(--accent);
+    }
+
+    .nav-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      padding-left: 0.5rem;
+    }
+
+    .nav-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .nav-item {
+      margin-bottom: 0.25rem;
+    }
+    .nav-link {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      padding: 0.52rem 0.65rem;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+      line-height: 1.38;
+      transition: all 0.15s ease;
+    }
+    .nav-link:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+    .nav-link.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .nav-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.75rem;
+      opacity: 0.85;
+      margin-top: 0.12rem;
+    }
+
+    .main-content {
+      padding: 2rem 2.75rem 4rem;
+      max-width: 940px;
+    }
+
+    /* ==========================================================================
+       5. TOPIC CARDS, DERIVATIONS, FORMULAS & DIAGRAMS
+       ========================================================================== */
+    .hero-header {
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+
+    .topic-section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.85rem 2rem;
+      margin-bottom: 2.25rem;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 74px;
+    }
+
+    .topic-tag {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .formula-box {
+      background: var(--bg-formula);
+      border-left: 3.5px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.95rem 1.25rem;
+      margin: 1rem 0;
+      overflow-x: auto;
+    }
+    .formula-title {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .derivation-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.35rem;
+      margin: 1.15rem 0;
+    }
+    .derivation-header {
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--text-primary);
+      margin-bottom: 0.65rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .note-callout {
+      background: rgba(180, 83, 9, 0.07);
+      border-left: 3.5px solid var(--accent-secondary);
+      border-radius: 8px;
+      padding: 0.85rem 1.15rem;
+      margin: 1rem 0;
+      font-size: 0.93rem;
+    }
+    [data-theme="dark"] .note-callout {
+      background: rgba(251, 191, 36, 0.08);
+    }
+
+    /* SVG Diagram Containers */
+    .diagram-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      margin: 1.25rem 0;
+      text-align: center;
+    }
+    .diagram-card svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .diagram-caption {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.6rem;
+      font-style: italic;
+    }
+    .diagram-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin: 1.2rem 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.1rem 0;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 0.65rem 0.85rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--bg-subtle);
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Numerical Problem Cards */
+    .problem-card {
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 1.15rem 1.3rem;
+      margin: 1.25rem 0;
+      background: var(--bg-page);
+    }
+    .problem-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-secondary);
+      margin-bottom: 0.35rem;
+    }
+    .problem-statement {
+      font-weight: 500;
+      margin-bottom: 0.8rem;
+    }
+    .solution-toggle {
+      background: var(--bg-surface);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      padding: 0.38rem 0.82rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .solution-toggle:hover {
+      background: var(--accent-soft);
+    }
+    .solution-body {
+      display: none;
+      margin-top: 0.95rem;
+      padding-top: 0.9rem;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 0.94rem;
+    }
+    .solution-body.open {
+      display: block;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: var(--text-primary);
+      color: var(--bg-page);
+      padding: 0.65rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       6. RESPONSIVE MOBILE ADAPTATIONS
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .layout-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .sidebar {
+        position: fixed;
+        top: 53px;
+        left: -100%;
+        width: 285px;
+        z-index: 45;
+        transition: left 0.25s ease;
+        box-shadow: var(--shadow-md);
+      }
+      .sidebar.open {
+        left: 0;
+      }
+      .main-content {
+        padding: 1.35rem 1rem 3.5rem;
+      }
+      .topic-section {
+        padding: 1.35rem 1.15rem;
+      }
+      h1 { font-size: 1.65rem; }
+      h2 { font-size: 1.35rem; }
+    }
+
+    @media print {
+      .top-bar, .sidebar, .solution-toggle { display: none !important; }
+      .layout-wrapper { display: block; }
+      .solution-body { display: block !important; }
+      .topic-section { break-inside: avoid; border: none; box-shadow: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Reading Progress Bar -->
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="top-bar">
+    <div class="brand-group">
+      <button class="btn-control mobile-menu-btn" id="menuToggle" aria-label="Toggle navigation menu">
+        ☰ Topics
+      </button>
+      <span class="brand-badge">EE • Module 3</span>
+      <span class="brand-title">Single Phase Transformers</span>
+    </div>
+
+    <div class="controls-group">
+      <button class="btn-control" id="fontDec" title="Decrease font size" aria-label="Decrease font size">A−</button>
+      <button class="btn-control" id="fontInc" title="Increase font size" aria-label="Increase font size">A+</button>
+      <button class="btn-control" id="expandAllBtn" title="Toggle all numerical solutions">Expand All Solutions</button>
+      <button class="btn-control" id="themeToggle" title="Toggle warm light / dark theme">🌙 Dark</button>
+      <button class="btn-control btn-primary" id="downloadBtn" title="Download standalone index.html">⬇ Download index.html</button>
+    </div>
+  </header>
+
+  <div class="layout-wrapper">
+    <!-- Collapsible Left Table of Contents -->
+    <aside class="sidebar" id="sidebar">
+      <input type="search" id="topicSearch" class="search-box" placeholder="Filter topics or keywords..." aria-label="Filter syllabus topics" />
+      <div class="nav-label">Module 3 Syllabus</div>
+      <ul class="nav-list" id="navList">
+        <li class="nav-item"><a class="nav-link active" href="#topic-1"><span class="nav-num">01</span><span>Construction &amp; Principle of Operation</span></a></li>
+        <li class="nav-item"><a class="nav-link" href="#topic-2"><span class="nav-num">02</span><span>EMF Equation, Ideal &amp; Practical Tx</span></a></li>
+        <li class="nav-item"><a class="nav-link" href="#topic-3"><span class="nav-num">03</span><span>No-Load, On-Load &amp; Phasor Diagrams</span></a></li>
+        <li class="nav-item"><a class="nav-link" href="#topic-4"><span class="nav-num">04</span><span>Equivalent Circuit &amp; Voltage Regulation</span></a></li>
+        <li class="nav-item"><a class="nav-link" href="#topic-5"><span class="nav-num">05</span><span>Losses, Efficiency &amp; All-Day Efficiency</span></a></li>
+        <li class="nav-item"><a class="nav-link" href="#topic-6"><span class="nav-num">06</span><span>Testing &amp; Separation of Iron Losses</span></a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Revision Content -->
+    <main class="main-content" id="mainContent">
+      <div class="hero-header">
+        <h1>Module 3: Single Phase Transformers</h1>
+        <p style="color: var(--text-secondary); margin-bottom: 0.4rem;">
+          Comprehensive revision notes, crisp vector circuit &amp; phasor diagrams, step-by-step derivations, and exam-oriented solved numerical problems for B.Tech 2nd Year Electrical Engineering.
+        </p>
+        <div class="hero-meta">
+          <span>• 6 Complete Syllabus Units</span>
+          <span>• Full Derivations</span>
+          <span>• 14 Solved Numericals</span>
+          <span>• Offline Zero-Dependency Math</span>
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           TOPIC 1: CONSTRUCTIONAL DETAILS & PRINCIPLE OF OPERATION
+           ===================================================================== -->
+      <section class="topic-section" id="topic-1" data-keywords="construction core type shell type crgo silicon steel laminations concentric sandwich windings tank oil conservator breather silica gel buchholz relay bushings mutual induction">
+        <span class="topic-tag">Topic 01</span>
+        <h2>1. Constructional Details &amp; Principle of Operation</h2>
+
+        <h3>1.1 Principle of Operation (Mutual Induction)</h3>
+        <p>
+          A transformer is a <strong>static electromagnetic device</strong> that transfers AC electrical energy from one circuit to another at the same frequency, usually with a change in voltage and current levels. Because it has no moving parts, friction and windage losses are completely absent, resulting in very high efficiency (95%–99%).
+        </p>
+        <p>
+          <strong>Working Principle:</strong> It operates on <strong>Faraday’s Law of Electromagnetic Induction (Mutual Induction)</strong> between two magnetically coupled coils wound on a common high-permeability magnetic core:
+        </p>
+        <ol>
+          <li>When the <strong>primary winding</strong> (<span class="math">N<sub>1</sub></span> turns) is connected to an alternating voltage source <span class="math">V<sub>1</sub></span> of frequency <span class="math">f</span>, an alternating magnetizing current flows, establishing an alternating magnetic flux <span class="math">&phi;(t)</span> in the laminated core.</li>
+          <li>This time-varying flux links both the primary and secondary windings. By Faraday’s law, self-induced EMF <span class="math">e<sub>1</sub> = &minus;N<sub>1</sub>(d&phi;/dt)</span> is induced in the primary (opposing <span class="math">V<sub>1</sub></span> by Lenz’s law), and mutually induced EMF <span class="math">e<sub>2</sub> = &minus;N<sub>2</sub>(d&phi;/dt)</span> is induced in the <strong>secondary winding</strong> (<span class="math">N<sub>2</sub></span> turns).</li>
+          <li>When an electrical load is connected across the secondary terminals, current <span class="math">I<sub>2</sub></span> flows, delivering power to the load at voltage <span class="math">V<sub>2</sub></span>.</li>
+        </ol>
+
+        <h3>1.2 Magnetic Core Construction &amp; Lamination</h3>
+        <p>
+          The magnetic core provides a low-reluctance path for the mutual flux <span class="math">&Phi;<sub>m</sub></span>. It is built from thin laminations (thickness <strong>0.35 mm to 0.5 mm</strong>) of <strong>Cold-Rolled Grain-Oriented (CRGO) silicon steel</strong> (~3–4% silicon content):
+        </p>
+        <ul>
+          <li><strong>Why Silicon Steel?</strong> Silicon increases magnetic permeability and reduces the area of the B-H hysteresis loop, minimizing <em>hysteresis loss</em> (<span class="math">P<sub>h</sub></span>).</li>
+          <li><strong>Why Thin Laminations with Varnish Insulation?</strong> Each stamping is coated with a thin layer of insulating varnish or oxide film. Stacking thin insulated sheets increases the electrical resistance perpendicular to the flux path, drastically reducing circulating <em>eddy current loss</em> (<span class="math">P<sub>e</sub> &prop; t<sup>2</sup></span>).</li>
+          <li><strong>Stepped (Cruciform) Core Cross-Section:</strong> Medium and large transformers use stepped core limbs to approximate a circular cross-section, which maximizes the copper-to-core space factor and reduces the mean length of winding turns.</li>
+        </ul>
+
+        <h3>1.3 Core-Type vs. Shell-Type Transformers</h3>
+        <div class="diagram-card">
+          <svg viewBox="0 0 640 235" width="620" aria-label="Core-Type vs Shell-Type Transformer Construction">
+            <!-- Left: Core-Type -->
+            <g transform="translate(25, 12)">
+              <text x="55" y="16" fill="var(--svg-accent)" font-size="13" font-weight="bold">A. Core-Type Transformer</text>
+              <!-- Outer Rectangular Core -->
+              <rect x="40" y="32" width="180" height="155" fill="var(--svg-core)" stroke="var(--svg-stroke)" stroke-width="2"/>
+              <!-- Inner Window -->
+              <rect x="75" y="62" width="110" height="95" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <!-- Left Limb Concentric Windings: LV inner, HV outer -->
+              <rect x="32" y="72" width="51" height="75" rx="3" fill="none" stroke="var(--svg-accent)" stroke-width="2.2"/>
+              <rect x="25" y="67" width="65" height="85" rx="4" fill="none" stroke="var(--svg-warn)" stroke-width="1.8" stroke-dasharray="4,2"/>
+              <!-- Right Limb Concentric Windings -->
+              <rect x="177" y="72" width="51" height="75" rx="3" fill="none" stroke="var(--svg-accent)" stroke-width="2.2"/>
+              <rect x="170" y="67" width="65" height="85" rx="4" fill="none" stroke="var(--svg-warn)" stroke-width="1.8" stroke-dasharray="4,2"/>
+              <text x="108" y="106" fill="var(--svg-muted)" font-size="11">Window</text>
+              <text x="15" y="205" fill="var(--svg-accent)" font-size="11">■ Inner: LV Coil</text>
+              <text x="135" y="205" fill="var(--svg-warn)" font-size="11">■ Outer: HV Coil</text>
+            </g>
+
+            <!-- Right: Shell-Type -->
+            <g transform="translate(335, 12)">
+              <text x="55" y="16" fill="var(--svg-accent)" font-size="13" font-weight="bold">B. Shell-Type Transformer</text>
+              <!-- Outer Core -->
+              <rect x="25" y="32" width="220" height="155" fill="var(--svg-core)" stroke="var(--svg-stroke)" stroke-width="2"/>
+              <!-- Two Windows -->
+              <rect x="52" y="60" width="56" height="99" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <rect x="162" y="60" width="56" height="99" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <!-- Central Limb Sandwich Coils -->
+              <rect x="98" y="66" width="74" height="16" rx="2" fill="var(--svg-fill)" stroke="var(--svg-accent)" stroke-width="2"/>
+              <text x="128" y="78" fill="var(--svg-accent)" font-size="9.5" font-weight="bold">LV</text>
+              <rect x="98" y="86" width="74" height="22" rx="2" fill="var(--svg-fill)" stroke="var(--svg-warn)" stroke-width="2"/>
+              <text x="128" y="101" fill="var(--svg-warn)" font-size="9.5" font-weight="bold">HV</text>
+              <rect x="98" y="112" width="74" height="22" rx="2" fill="var(--svg-fill)" stroke="var(--svg-warn)" stroke-width="2"/>
+              <text x="128" y="127" fill="var(--svg-warn)" font-size="9.5" font-weight="bold">HV</text>
+              <rect x="98" y="138" width="74" height="16" rx="2" fill="var(--svg-fill)" stroke="var(--svg-accent)" stroke-width="2"/>
+              <text x="128" y="150" fill="var(--svg-accent)" font-size="9.5" font-weight="bold">LV</text>
+              <text x="48" y="205" fill="var(--svg-muted)" font-size="11">Sandwich (Interleaved) Windings on Central Limb</text>
+            </g>
+          </svg>
+          <div class="diagram-caption">Fig 1.1: Core-Type (Concentric cylindrical windings on two limbs) vs. Shell-Type (Sandwich windings on central limb).</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Core-Type Transformer</th>
+                <th>Shell-Type Transformer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Core &amp; Limb Structure</strong></td>
+                <td>Windings surround a considerable part of the core. Two vertical limbs carry the coils; single magnetic circuit.</td>
+                <td>Core surrounds a considerable part of the windings. Three limbs; central limb carries all windings (double cross-section).</td>
+              </tr>
+              <tr>
+                <td><strong>Winding Arrangement</strong></td>
+                <td><strong>Concentric cylindrical coils</strong>. LV is placed next to the core (requires less insulation) and HV outside. Half of LV &amp; HV on each limb.</td>
+                <td><strong>Sandwich (disc/interleaved) coils</strong>. HV coils are sandwiched between split LV coils at top and bottom to minimize leakage flux.</td>
+              </tr>
+              <tr>
+                <td><strong>Cooling &amp; Maintenance</strong></td>
+                <td>Better natural cooling (windings exposed to oil); easier to dismantle for repair.</td>
+                <td>Superior mechanical protection against short-circuit forces; slightly harder to repair.</td>
+              </tr>
+              <tr>
+                <td><strong>Typical Application</strong></td>
+                <td>High-voltage, high-power distribution &amp; power transformers.</td>
+                <td>Low-voltage, high-current transformers (e.g., arc welding, furnace transformers).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>1.4 Essential Accessories of a Power/Distribution Transformer</h3>
+        <ul>
+          <li><strong>Transformer Tank &amp; Mineral Oil:</strong> Sheet-steel tank filled with refined hydrocarbon mineral oil, which serves two vital roles: (a) <em>electrical insulation</em> between live windings and the grounded tank, and (b) <em>cooling medium</em> transferring heat from core/coils to tank walls and external radiator/cooling tubes.</li>
+          <li><strong>Conservator Tank:</strong> A small cylindrical drum mounted above the main tank roof. It accommodates thermal expansion and contraction of transformer oil during load variations, ensuring the main tank stays completely full and minimizing oil oxidation (sludge formation).</li>
+          <li><strong>Breather with Silica Gel:</strong> Connected to the conservator air vent. As oil contracts during cooling, outside air is drawn in through calcium chloride or <strong>silica gel</strong> crystals, which absorb moisture. Dry silica gel is <em>blue</em> and turns <em>pink</em> when saturated with moisture.</li>
+          <li><strong>Buchholz Relay:</strong> A gas- and oil-actuated protective relay installed in the inclined pipe connecting the main tank to the conservator (used on oil-immersed transformers &gt; 500 kVA). Slow incipient faults generate gas bubbles that tilt the upper float (sounding an <em>alarm</em>); severe internal short circuits cause a sudden oil surge that trips the lower flap (<em>tripping</em> the circuit breaker).</li>
+          <li><strong>HV &amp; LV Bushings:</strong> Porcelain or condenser-type insulators mounted on the tank cover to bring winding leads out safely without flashover to the grounded steel tank.</li>
+        </ul>
+      </section>
+
+      <!-- =====================================================================
+           TOPIC 2: EMF EQUATION, IDEAL & PRACTICAL TRANSFORMER
+           ===================================================================== -->
+      <section class="topic-section" id="topic-2" data-keywords="emf equation derivation 4.44 ideal transformer practical transformer transformation ratio turns ratio numericals">
+        <span class="topic-tag">Topic 02</span>
+        <h2>2. EMF Equation, Ideal &amp; Practical Transformer</h2>
+
+        <h3>2.1 Step-by-Step Derivation of the EMF Equation</h3>
+        <div class="derivation-box">
+          <div class="derivation-header">📐 Derivation of RMS Induced EMF (<span class="math">E<sub>1</sub></span> and <span class="math">E<sub>2</sub></span>)</div>
+          <p>Let <span class="math">N<sub>1</sub></span> = primary turns, <span class="math">N<sub>2</sub></span> = secondary turns, <span class="math">&Phi;<sub>m</sub></span> = maximum core flux (in Webers), and <span class="math">f</span> = supply frequency (in Hz).</p>
+          <ol>
+            <li>Assuming a sinusoidal supply voltage, the instantaneous core flux varies sinusoidally:
+              <div class="eq-block">
+                <span class="math">&phi;(t) = &Phi;<sub>m</sub> sin(&omega;t) = &Phi;<sub>m</sub> sin(2&pi;ft)</span>
+              </div>
+            </li>
+            <li>By Faraday’s law of electromagnetic induction, the instantaneous EMF induced in the primary winding is:
+              <div class="eq-block">
+                <span class="math">e<sub>1</sub>(t) = &minus;N<sub>1</sub> <span class="frac"><span>d&phi;</span><span>dt</span></span> = &minus;N<sub>1</sub> &Phi;<sub>m</sub> &omega; cos(&omega;t) = &omega; N<sub>1</sub> &Phi;<sub>m</sub> sin(&omega;t &minus; &pi;/2)</span>
+              </div>
+              Notice that the induced EMF <span class="math">e<sub>1</sub></span> lags behind the flux <span class="math">&phi;</span> by <strong>90&deg; (<span class="math">&pi;/2</span> radians)</strong>.
+            </li>
+            <li>The maximum (peak) value of the induced primary EMF is:
+              <div class="eq-block">
+                <span class="math">E<sub>m1</sub> = &omega; N<sub>1</sub> &Phi;<sub>m</sub> = 2&pi; f N<sub>1</sub> &Phi;<sub>m</sub></span>
+              </div>
+            </li>
+            <li>For a sinusoidal wave, the RMS value is <span class="math">E<sub>1</sub> = E<sub>m1</sub> / <span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">2</span></span></span>:
+              <div class="eq-block">
+                <span class="math">E<sub>1</sub> = <span class="frac"><span>2&pi; f N<sub>1</sub> &Phi;<sub>m</sub></span><span><span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">2</span></span></span></span> = 4.44 f N<sub>1</sub> &Phi;<sub>m</sub> &nbsp;&nbsp;(Volts)</span>
+              </div>
+            </li>
+            <li>Similarly, for the secondary winding of <span class="math">N<sub>2</sub></span> turns:
+              <div class="eq-block">
+                <span class="math">E<sub>2</sub> = 4.44 f N<sub>2</sub> &Phi;<sub>m</sub> &nbsp;&nbsp;(Volts)</span>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="formula-box">
+          <div class="formula-title">EMF Equation &amp; Transformation Ratio (<span class="math">K</span>)</div>
+          <div class="eq-block">
+            <span class="math">E<sub>1</sub> = 4.44 f N<sub>1</sub> &Phi;<sub>m</sub> = 4.44 f N<sub>1</sub> B<sub>m</sub> A<sub>i</sub></span>
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+            <span class="math">K = <span class="frac"><span>E<sub>2</sub></span><span>E<sub>1</sub></span></span> = <span class="frac"><span>N<sub>2</sub></span><span>N<sub>1</sub></span></span> = <span class="frac"><span>I<sub>1</sub></span><span>I<sub>2</sub></span></span> = <span class="frac"><span>1</span><span>a</span></span></span>
+          </div>
+          <small style="color: var(--text-muted);">Where <span class="math">B<sub>m</sub></span> = maximum flux density (Wb/m<sup>2</sup> or Tesla), <span class="math">A<sub>i</sub></span> = net iron core cross-sectional area (m<sup>2</sup>), <span class="math">K</span> = voltage transformation ratio, and <span class="math">a = N<sub>1</sub>/N<sub>2</sub></span> = turns ratio. For Step-up: <span class="math">K &gt; 1</span>; Step-down: <span class="math">K &lt; 1</span>.</small>
+        </div>
+
+        <h3>2.2 Ideal Transformer vs. Practical Transformer</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Ideal Transformer</th>
+                <th>Practical Transformer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Winding Resistance</strong></td>
+                <td>Zero (<span class="math">R<sub>1</sub> = R<sub>2</sub> = 0</span>); zero <span class="math">I<sup>2</sup>R</span> copper loss.</td>
+                <td>Finite resistances <span class="math">R<sub>1</sub></span> and <span class="math">R<sub>2</sub></span> causing ohmic voltage drops and <span class="math">I<sup>2</sup>R</span> losses.</td>
+              </tr>
+              <tr>
+                <td><strong>Magnetic Core Permeability</strong></td>
+                <td>Infinite (<span class="math">&mu; &rarr; &infin;</span>); zero reluctance, zero magnetizing current needed to establish flux.</td>
+                <td>Finite permeability; requires a small magnetizing current <span class="math">I<sub>&mu;</sub></span> lagging <span class="math">V<sub>1</sub></span> by 90&deg;.</td>
+              </tr>
+              <tr>
+                <td><strong>Leakage Flux</strong></td>
+                <td>Zero; 100% of flux links both windings (<span class="math">X<sub>1</sub> = X<sub>2</sub> = 0</span>).</td>
+                <td>Small primary (<span class="math">&Phi;<sub>L1</sub></span>) and secondary (<span class="math">&Phi;<sub>L2</sub></span>) leakage fluxes modeled by leakage reactances <span class="math">X<sub>1</sub>, X<sub>2</sub></span>.</td>
+              </tr>
+              <tr>
+                <td><strong>Core (Iron) Losses</strong></td>
+                <td>Zero hysteresis and eddy current losses (<span class="math">P<sub>i</sub> = 0</span>).</td>
+                <td>Finite hysteresis and eddy current losses supplied by core-loss current component <span class="math">I<sub>w</sub></span>.</td>
+              </tr>
+              <tr>
+                <td><strong>Efficiency</strong></td>
+                <td>100% (<span class="math">V<sub>1</sub>I<sub>1</sub> = V<sub>2</sub>I<sub>2</sub></span>).</td>
+                <td>95% to 99% depending on load and power factor.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Solved Numerical 2.1 -->
+        <div class="problem-card">
+          <span class="problem-badge">Solved Numerical 2.1</span>
+          <div class="problem-statement">
+            A 25 kVA, 2000/200 V, 50 Hz single-phase transformer has 66 turns on the secondary winding. Calculate: (a) Primary turns, (b) Full-load primary and secondary currents, and (c) Maximum value of flux in the core.
+          </div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Show Solution</button>
+          <div class="solution-body">
+            <p><strong>Given:</strong> <span class="math">S = 25 kVA = 25,000 VA</span>, <span class="math">E<sub>1</sub> = 2000 V</span>, <span class="math">E<sub>2</sub> = 200 V</span>, <span class="math">f = 50 Hz</span>, <span class="math">N<sub>2</sub> = 66</span> turns.</p>
+            <p><strong>(a) Primary Turns (<span class="math">N<sub>1</sub></span>):</strong></p>
+            <div class="eq-block">
+              <span class="math"><span class="frac"><span>N<sub>1</sub></span><span>N<sub>2</sub></span></span> = <span class="frac"><span>E<sub>1</sub></span><span>E<sub>2</sub></span></span> &rArr; N<sub>1</sub> = 66 &times; <span class="frac"><span>2000</span><span>200</span></span> = <strong>660 turns</strong></span>
+            </div>
+            <p><strong>(b) Full-Load Currents (<span class="math">I<sub>1</sub>, I<sub>2</sub></span>):</strong></p>
+            <div class="eq-block">
+              <span class="math">I<sub>1</sub> = <span class="frac"><span>S</span><span>E<sub>1</sub></span></span> = <span class="frac"><span>25,000</span><span>2000</span></span> = <strong>12.5 A</strong></span>
+              &nbsp;&nbsp;|&nbsp;&nbsp;
+              <span class="math">I<sub>2</sub> = <span class="frac"><span>S</span><span>E<sub>2</sub></span></span> = <span class="frac"><span>25,000</span><span>200</span></span> = <strong>125 A</strong></span>
+            </div>
+            <p><strong>(c) Maximum Core Flux (<span class="math">&Phi;<sub>m</sub></span>):</strong></p>
+            <div class="eq-block">
+              <span class="math">E<sub>2</sub> = 4.44 f N<sub>2</sub> &Phi;<sub>m</sub> &rArr; &Phi;<sub>m</sub> = <span class="frac"><span>200</span><span>4.44 &times; 50 &times; 66</span></span> = <span class="frac"><span>200</span><span>14,652</span></span> = 0.01365 Wb = <strong>13.65 mWb</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Solved Numerical 2.2 -->
+        <div class="problem-card">
+          <span class="problem-badge">Solved Numerical 2.2</span>
+          <div class="problem-statement">
+            The core of a 50 Hz single-phase transformer has a gross cross-sectional area of <span class="math">250 cm<sup>2</sup></span> and a stacking factor of 0.9. If the maximum allowable flux density is <span class="math">1.2 Wb/m<sup>2</sup></span> and the primary voltage is 3300 V while secondary voltage is 240 V, find the number of primary and secondary turns.
+          </div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Show Solution</button>
+          <div class="solution-body">
+            <p><strong>Given:</strong> <span class="math">f = 50 Hz</span>, Gross area <span class="math">A<sub>g</sub> = 250 &times; 10<sup>&minus;4</sup> m<sup>2</sup> = 0.025 m<sup>2</sup></span>, Stacking factor <span class="math">k<sub>s</sub> = 0.9</span>, <span class="math">B<sub>m</sub> = 1.2 T</span>, <span class="math">E<sub>1</sub> = 3300 V</span>, <span class="math">E<sub>2</sub> = 240 V</span>.</p>
+            <p><strong>1. Net Iron Area (<span class="math">A<sub>i</sub></span>) and Maximum Flux (<span class="math">&Phi;<sub>m</sub></span>):</strong></p>
+            <div class="eq-block">
+              <span class="math">A<sub>i</sub> = A<sub>g</sub> &times; k<sub>s</sub> = 0.025 &times; 0.9 = 0.0225 m<sup>2</sup></span>
+            </div>
+            <div class="eq-block">
+              <span class="math">&Phi;<sub>m</sub> = B<sub>m</sub> &times; A<sub>i</sub> = 1.2 &times; 0.0225 = 0.027 Wb</span>
+            </div>
+            <p><strong>2. Primary and Secondary Turns:</strong></p>
+            <div class="eq-block">
+              <span class="math">N<sub>1</sub> = <span class="frac"><span>E<sub>1</sub></span><span>4.44 f &Phi;<sub>m</sub></span></span> = <span class="frac"><span>3300</span><span>4.44 &times; 50 &times; 0.027</span></span> = <span class="frac"><span>3300</span><span>5.994</span></span> = 550.55 &approx; <strong>551 turns</strong></span>
+            </div>
+            <div class="eq-block">
+              <span class="math">N<sub>2</sub> = <span class="frac"><span>E<sub>2</sub></span><span>4.44 f &Phi;<sub>m</sub></span></span> = <span class="frac"><span>240</span><span>5.994</span></span> = 40.04 &approx; <strong>40 turns</strong></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           TOPIC 3: OPERATION ON NO-LOAD & ON-LOAD, PHASOR DIAGRAMS
+           ===================================================================== -->
+      <section class="topic-section" id="topic-3" data-keywords="no load operation on load phasor diagram lagging unity leading power factor magnetizing current core loss component">
+        <span class="topic-tag">Topic 03</span>
+        <h2>3. Operation on No-Load &amp; On-Load, Phasor Diagrams</h2>
+
+        <h3>3.1 Practical Transformer on No-Load</h3>
+        <p>
+          When the secondary is open-circuited (<span class="math">I<sub>2</sub> = 0</span>) and rated voltage <span class="math">V<sub>1</sub></span> is applied to the primary, the primary draws a small <strong>no-load current <span class="math">I<sub>0</sub></span></strong> (typically 2%–5% of rated current) at a very low lagging power factor angle <span class="math">&phi;<sub>0</sub></span> (typically 75&deg;–85&deg;). <span class="math">I<sub>0</sub></span> resolves into two perpendicular components:
+        </p>
+        <ul>
+          <li><strong>Working / Core-Loss Component (<span class="math">I<sub>w</sub></span>):</strong> In phase with <span class="math">V<sub>1</sub></span>; supplies hysteresis and eddy current losses in the core.</li>
+          <li><strong>Magnetizing Component (<span class="math">I<sub>&mu;</sub></span>):</strong> Lags behind <span class="math">V<sub>1</sub></span> by 90&deg; (in phase with mutual flux <span class="math">&Phi;</span>); produces the alternating core flux.</li>
+        </ul>
+
+        <div class="formula-box">
+          <div class="formula-title">No-Load Current &amp; Core Loss Equations</div>
+          <div class="eq-block">
+            <span class="math">I<sub>w</sub> = I<sub>0</sub> cos &phi;<sub>0</sub></span>
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+            <span class="math">I<sub>&mu;</sub> = I<sub>0</sub> sin &phi;<sub>0</sub></span>
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+            <span class="math">I<sub>0</sub> = <span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">I<sub>w</sub><sup>2</sup> + I<sub>&mu;</sub><sup>2</sup></span></span></span>
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+            <span class="math">P<sub>i</sub> = V<sub>1</sub> I<sub>0</sub> cos &phi;<sub>0</sub> = V<sub>1</sub> I<sub>w</sub></span>
+          </div>
+        </div>
+
+        <h3>3.2 Practical Transformer on Load</h3>
+        <p>
+          When a load is connected to the secondary, current <span class="math">I<sub>2</sub></span> flows, creating a secondary MMF <span class="math">N<sub>2</sub>I<sub>2</sub></span> that tends to demagnetize the core. Immediately, the primary draws an extra load-component current <span class="math">I<sub>1</sub>&prime;</span> in phase opposition to <span class="math">I<sub>2</sub></span> such that <span class="math">N<sub>1</sub>I<sub>1</sub>&prime; = N<sub>2</sub>I<sub>2</sub></span> (so <span class="math">I<sub>1</sub>&prime; = K I<sub>2</sub></span>). This keeps the net core flux <span class="math">&Phi;</span> virtually constant from no-load to full-load.
+        </p>
+        <div class="formula-box">
+          <div class="formula-title">On-Load Phasor Voltage &amp; Current Equations</div>
+          <div class="eq-block">
+            <span class="math"><span class="vec">I</span><sub>1</sub> = <span class="vec">I</span><sub>0</sub> + <span class="vec">I</span><sub>1</sub>&prime;</span>
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+            <span class="math"><span class="vec">V</span><sub>1</sub> = &minus;<span class="vec">E</span><sub>1</sub> + <span class="vec">I</span><sub>1</sub>(R<sub>1</sub> + jX<sub>1</sub>)</span>
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+            <span class="math"><span class="vec">E</span><sub>2</sub> = <span class="vec">V</span><sub>2</sub> + <span class="vec">I</span><sub>2</sub>(R<sub>2</sub> + jX<sub>2</sub>)</span>
+          </div>
+        </div>
+
+        <h3>3.3 Phasor Diagrams at No-Load and Different Load Power Factors</h3>
+        <div class="diagram-grid">
+          <!-- Phasor 1: No-Load -->
+          <div class="diagram-card">
+            <svg viewBox="0 0 260 250" width="245" aria-label="No-Load Phasor Diagram">
+              <text x="55" y="16" fill="var(--svg-accent)" font-size="12" font-weight="bold">A. No-Load Phasor</text>
+              <!-- Origin at (100, 125) -->
+              <!-- Flux Phi horizontal right -->
+              <line x1="100" y1="125" x2="225" y2="125" stroke="var(--svg-muted)" stroke-width="1.8"/>
+              <polygon points="220,121 228,125 220,129" fill="var(--svg-muted)"/>
+              <text x="232" y="129" fill="var(--svg-muted)" font-size="12" font-weight="bold">Φ</text>
+              <!-- V1 vertical up -->
+              <line x1="100" y1="125" x2="100" y2="30" stroke="var(--svg-stroke)" stroke-width="2"/>
+              <polygon points="96,35 100,27 104,35" fill="var(--svg-stroke)"/>
+              <text x="82" y="34" fill="var(--svg-stroke)" font-size="12" font-weight="bold">V1</text>
+              <!-- E1, E2 vertical down -->
+              <line x1="100" y1="125" x2="100" y2="215" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <polygon points="96,210 100,218 104,210" fill="var(--svg-stroke)"/>
+              <text x="64" y="218" fill="var(--svg-stroke)" font-size="11">E1, E2</text>
+              <!-- Iw vertical up (small) -->
+              <line x1="100" y1="125" x2="100" y2="85" stroke="var(--svg-warn)" stroke-width="2.2"/>
+              <text x="80" y="88" fill="var(--svg-warn)" font-size="11" font-weight="bold">Iw</text>
+              <!-- Iu horizontal right (along Phi) -->
+              <line x1="100" y1="125" x2="170" y2="125" stroke="var(--svg-accent)" stroke-width="2.2"/>
+              <text x="155" y="140" fill="var(--svg-accent)" font-size="11" font-weight="bold">Iμ</text>
+              <!-- I0 resultant -->
+              <line x1="100" y1="125" x2="170" y2="85" stroke="var(--svg-accent)" stroke-width="2"/>
+              <polygon points="163,84 172,84 167,92" fill="var(--svg-accent)"/>
+              <text x="174" y="84" fill="var(--svg-accent)" font-size="12" font-weight="bold">I0</text>
+              <!-- Dashed projection -->
+              <line x1="100" y1="85" x2="170" y2="85" stroke="var(--svg-muted)" stroke-dasharray="3,2"/>
+              <line x1="170" y1="125" x2="170" y2="85" stroke="var(--svg-muted)" stroke-dasharray="3,2"/>
+              <text x="108" y="76" fill="var(--svg-warn)" font-size="10">φ0</text>
+            </svg>
+          </div>
+
+          <!-- Phasor 2: Lagging PF Load -->
+          <div class="diagram-card">
+            <svg viewBox="0 0 270 250" width="255" aria-label="Lagging Power Factor Phasor Diagram">
+              <text x="45" y="16" fill="var(--svg-accent)" font-size="12" font-weight="bold">B. Lagging PF Load (cos φ2)</text>
+              <!-- Origin (115, 125) -->
+              <line x1="115" y1="125" x2="235" y2="125" stroke="var(--svg-muted)" stroke-width="1.6"/>
+              <text x="239" y="129" fill="var(--svg-muted)" font-size="11">Φ</text>
+              <!-- -E1 vertical up -->
+              <line x1="115" y1="125" x2="115" y2="55" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+              <text x="90" y="60" fill="var(--svg-stroke)" font-size="10.5">−E1</text>
+              <!-- V1 tilted slightly left of -E1 -->
+              <line x1="115" y1="125" x2="88" y2="32" stroke="var(--svg-stroke)" stroke-width="2"/>
+              <polygon points="86,38 87,29 93,36" fill="var(--svg-stroke)"/>
+              <text x="68" y="34" fill="var(--svg-stroke)" font-size="12" font-weight="bold">V1</text>
+              <!-- I1R1 and jI1X1 triangle -->
+              <line x1="115" y1="55" x2="105" y2="41" stroke="var(--svg-warn)" stroke-width="1.4"/>
+              <line x1="105" y1="41" x2="88" y2="32" stroke="var(--svg-warn)" stroke-width="1.4"/>
+              <!-- E2 vertical down -->
+              <line x1="115" y1="125" x2="115" y2="215" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+              <text x="120" y="216" fill="var(--svg-stroke)" font-size="10.5">E2</text>
+              <!-- V2 lagging E2 slightly -->
+              <line x1="115" y1="125" x2="138" y2="195" stroke="var(--svg-stroke)" stroke-width="2"/>
+              <polygon points="133,191 139,198 140,189" fill="var(--svg-stroke)"/>
+              <text x="143" y="198" fill="var(--svg-stroke)" font-size="12" font-weight="bold">V2</text>
+              <!-- I2R2 and jI2X2 -->
+              <line x1="138" y1="195" x2="129" y2="208" stroke="var(--svg-warn)" stroke-width="1.4"/>
+              <line x1="129" y1="208" x2="115" y2="215" stroke="var(--svg-warn)" stroke-width="1.4"/>
+              <!-- I2 lagging V2 by phi2 -->
+              <line x1="115" y1="125" x2="180" y2="165" stroke="var(--svg-accent)" stroke-width="2"/>
+              <polygon points="173,165 182,166 177,158" fill="var(--svg-accent)"/>
+              <text x="185" y="168" fill="var(--svg-accent)" font-size="11" font-weight="bold">I2</text>
+              <text x="145" y="168" fill="var(--svg-warn)" font-size="10">φ2</text>
+              <!-- I1' opposite to I2 -->
+              <line x1="115" y1="125" x2="50" y2="85" stroke="var(--svg-accent)" stroke-width="1.6" stroke-dasharray="3,2"/>
+              <text x="34" y="86" fill="var(--svg-accent)" font-size="11">I1'</text>
+              <!-- I0 and I1 -->
+              <line x1="115" y1="125" x2="145" y2="108" stroke="var(--svg-muted)" stroke-width="1.5"/>
+              <text x="148" y="110" fill="var(--svg-muted)" font-size="10">I0</text>
+              <line x1="115" y1="125" x2="80" y2="68" stroke="var(--svg-accent)" stroke-width="2"/>
+              <text x="64" y="66" fill="var(--svg-accent)" font-size="11" font-weight="bold">I1</text>
+            </svg>
+          </div>
+
+          <!-- Phasor 3: Unity PF Load -->
+          <div class="diagram-card">
+            <svg viewBox="0 0 260 250" width="245" aria-label="Unity Power Factor Phasor Diagram">
+              <text x="50" y="16" fill="var(--svg-accent)" font-size="12" font-weight="bold">C. Unity PF Load (φ2 = 0)</text>
+              <line x1="115" y1="125" x2="230" y2="125" stroke="var(--svg-muted)" stroke-width="1.6"/>
+              <text x="234" y="129" fill="var(--svg-muted)" font-size="11">Φ</text>
+              <!-- -E1 and V1 -->
+              <line x1="115" y1="125" x2="115" y2="55" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+              <text x="120" y="62" fill="var(--svg-stroke)" font-size="10.5">−E1</text>
+              <line x1="115" y1="125" x2="96" y2="35" stroke="var(--svg-stroke)" stroke-width="2"/>
+              <text x="76" y="38" fill="var(--svg-stroke)" font-size="12" font-weight="bold">V1</text>
+              <!-- E2 and V2 -->
+              <line x1="115" y1="125" x2="115" y2="215" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+              <text x="95" y="215" fill="var(--svg-stroke)" font-size="10.5">E2</text>
+              <line x1="115" y1="125" x2="132" y2="195" stroke="var(--svg-stroke)" stroke-width="2"/>
+              <text x="136" y="200" fill="var(--svg-stroke)" font-size="12" font-weight="bold">V2</text>
+              <!-- I2 in phase with V2 -->
+              <line x1="115" y1="125" x2="126" y2="170" stroke="var(--svg-accent)" stroke-width="2.2"/>
+              <text x="133" y="168" fill="var(--svg-accent)" font-size="11" font-weight="bold">I2</text>
+              <!-- I1' opposite to V2 -->
+              <line x1="115" y1="125" x2="104" y2="80" stroke="var(--svg-accent)" stroke-width="1.6" stroke-dasharray="3,2"/>
+              <text x="84" y="82" fill="var(--svg-accent)" font-size="10.5">I1'</text>
+              <!-- I1 -->
+              <line x1="115" y1="125" x2="130" y2="70" stroke="var(--svg-accent)" stroke-width="2"/>
+              <text x="134" y="72" fill="var(--svg-accent)" font-size="11" font-weight="bold">I1</text>
+            </svg>
+          </div>
+
+          <!-- Phasor 4: Leading PF Load -->
+          <div class="diagram-card">
+            <svg viewBox="0 0 260 250" width="245" aria-label="Leading Power Factor Phasor Diagram">
+              <text x="45" y="16" fill="var(--svg-accent)" font-size="12" font-weight="bold">D. Leading PF Load (cos φ2)</text>
+              <line x1="115" y1="125" x2="230" y2="125" stroke="var(--svg-muted)" stroke-width="1.6"/>
+              <text x="234" y="129" fill="var(--svg-muted)" font-size="11">Φ</text>
+              <!-- -E1 and V1 -->
+              <line x1="115" y1="125" x2="115" y2="55" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+              <text x="90" y="60" fill="var(--svg-stroke)" font-size="10.5">−E1</text>
+              <line x1="115" y1="125" x2="102" y2="42" stroke="var(--svg-stroke)" stroke-width="2"/>
+              <text x="82" y="42" fill="var(--svg-stroke)" font-size="12" font-weight="bold">V1</text>
+              <!-- E2 and V2 (V2 can exceed E2!) -->
+              <line x1="115" y1="125" x2="115" y2="205" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+              <text x="95" y="206" fill="var(--svg-stroke)" font-size="10.5">E2</text>
+              <line x1="115" y1="125" x2="135" y2="215" stroke="var(--svg-stroke)" stroke-width="2"/>
+              <text x="140" y="218" fill="var(--svg-stroke)" font-size="12" font-weight="bold">V2</text>
+              <!-- I2 leading V2 (closer to Phi) -->
+              <line x1="115" y1="125" x2="192" y2="148" stroke="var(--svg-accent)" stroke-width="2.2"/>
+              <polygon points="185,150 194,149 188,142" fill="var(--svg-accent)"/>
+              <text x="197" y="152" fill="var(--svg-accent)" font-size="11" font-weight="bold">I2</text>
+              <text x="155" y="175" fill="var(--svg-warn)" font-size="10">φ2</text>
+              <!-- I1' opposite to I2 -->
+              <line x1="115" y1="125" x2="42" y2="102" stroke="var(--svg-accent)" stroke-width="1.6" stroke-dasharray="3,2"/>
+              <text x="24" y="102" fill="var(--svg-accent)" font-size="10.5">I1'</text>
+              <!-- I1 -->
+              <line x1="115" y1="125" x2="72" y2="85" stroke="var(--svg-accent)" stroke-width="2"/>
+              <text x="56" y="82" fill="var(--svg-accent)" font-size="11" font-weight="bold">I1</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Solved Numerical 3.1 -->
+        <div class="problem-card">
+          <span class="problem-badge">Solved Numerical 3.1 (No-Load Operation)</span>
+          <div class="problem-statement">
+            A 230/110 V, 50 Hz single-phase transformer takes a no-load current of <span class="math">1.5 A</span> at a power factor of <span class="math">0.2</span> lagging. Determine: (a) Core-loss current component, (b) Magnetizing current component, and (c) Core loss.
+          </div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Show Solution</button>
+          <div class="solution-body">
+            <p><strong>Given:</strong> <span class="math">V<sub>1</sub> = 230 V</span>, <span class="math">I<sub>0</sub> = 1.5 A</span>, <span class="math">cos &phi;<sub>0</sub> = 0.2</span> lagging.</p>
+            <p><strong>(a) Core-Loss Component (<span class="math">I<sub>w</sub></span>):</strong></p>
+            <div class="eq-block">
+              <span class="math">I<sub>w</sub> = I<sub>0</sub> cos &phi;<sub>0</sub> = 1.5 &times; 0.2 = <strong>0.3 A</strong></span>
+            </div>
+            <p><strong>(b) Magnetizing Component (<span class="math">I<sub>&mu;</sub></span>):</strong></p>
+            <div class="eq-block">
+              <span class="math">sin &phi;<sub>0</sub> = <span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">1 &minus; 0.2<sup>2</sup></span></span> = <span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">0.96</span></span> = 0.9798</span>
+              &nbsp;&nbsp;&rArr;&nbsp;&nbsp;
+              <span class="math">I<sub>&mu;</sub> = I<sub>0</sub> sin &phi;<sub>0</sub> = 1.5 &times; 0.9798 = <strong>1.47 A</strong></span>
+            </div>
+            <p><strong>(c) Core Loss (<span class="math">P<sub>i</sub></span>):</strong></p>
+            <div class="eq-block">
+              <span class="math">P<sub>i</sub> = V<sub>1</sub> I<sub>0</sub> cos &phi;<sub>0</sub> = 230 &times; 1.5 &times; 0.2 = <strong>69 W</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Solved Numerical 3.2 -->
+        <div class="problem-card">
+          <span class="problem-badge">Solved Numerical 3.2 (On-Load Primary Current)</span>
+          <div class="problem-statement">
+            A 400/100 V single-phase transformer takes a no-load current of <span class="math">2 A</span> at a power factor of <span class="math">0.25</span> lagging. If the secondary supplies a load current of <span class="math">60 A</span> at <span class="math">0.8</span> lagging power factor, calculate the primary current and its power factor.
+          </div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Show Solution</button>
+          <div class="solution-body">
+            <p><strong>Given:</strong> <span class="math">K = 100/400 = 0.25</span>, <span class="math">I<sub>0</sub> = 2 A</span> at <span class="math">cos &phi;<sub>0</sub> = 0.25 &rArr; &phi;<sub>0</sub> = cos<sup>&minus;1</sup>(0.25) = 75.52&deg;</span> lag; <span class="math">I<sub>2</sub> = 60 A</span> at <span class="math">cos &phi;<sub>2</sub> = 0.8 &rArr; &phi;<sub>2</sub> = 36.87&deg;</span> lag.</p>
+            <p><strong>1. Reflected Load Current (<span class="math">I<sub>1</sub>&prime;</span>):</strong></p>
+            <div class="eq-block">
+              <span class="math">I<sub>1</sub>&prime; = K I<sub>2</sub> = 0.25 &times; 60 = 15 A</span> &nbsp;(at angle <span class="math">36.87&deg;</span> lagging <span class="math">V<sub>1</sub></span>)
+            </div>
+            <p><strong>2. Resolve <span class="math">I<sub>0</sub></span> and <span class="math">I<sub>1</sub>&prime;</span> into Active (in-phase) and Reactive (quadrature) components wrt <span class="math">V<sub>1</sub></span>:</strong></p>
+            <ul>
+              <li>Active component: <span class="math">I<sub>1p</sub> = I<sub>0</sub> cos &phi;<sub>0</sub> + I<sub>1</sub>&prime; cos &phi;<sub>2</sub> = (2 &times; 0.25) + (15 &times; 0.8) = 0.5 + 12 = 12.5 A</span></li>
+              <li>Reactive component: <span class="math">I<sub>1q</sub> = I<sub>0</sub> sin &phi;<sub>0</sub> + I<sub>1</sub>&prime; sin &phi;<sub>2</sub> = (2 &times; 0.9682) + (15 &times; 0.6) = 1.936 + 9.0 = 10.936 A</span></li>
+            </ul>
+            <p><strong>3. Resultant Primary Current (<span class="math">I<sub>1</sub></span>) and Power Factor:</strong></p>
+            <div class="eq-block">
+              <span class="math">I<sub>1</sub> = <span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">12.5<sup>2</sup> + 10.936<sup>2</sup></span></span> = <span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">156.25 + 119.60</span></span> = <strong>16.61 A</strong></span>
+            </div>
+            <div class="eq-block">
+              <span class="math">cos &phi;<sub>1</sub> = <span class="frac"><span>I<sub>1p</sub></span><span>I<sub>1</sub></span></span> = <span class="frac"><span>12.5</span><span>16.61</span></span> = <strong>0.7526 lagging</strong></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           TOPIC 4: EQUIVALENT CIRCUIT & VOLTAGE REGULATION
+           ===================================================================== -->
+      <section class="topic-section" id="topic-4" data-keywords="equivalent circuit referred to primary secondary voltage regulation derivation zero regulation maximum regulation">
+        <span class="topic-tag">Topic 04</span>
+        <h2>4. Equivalent Circuit &amp; Voltage Regulation</h2>
+
+        <h3>4.1 Exact &amp; Approximate Equivalent Circuits</h3>
+        <p>
+          To analyze a transformer as a single electrical network without an ideal magnetic coupling boundary, secondary impedances are <strong>referred to the primary side</strong> (or primary impedances referred to the secondary side) by equating copper losses and reactive volt-amperes:
+        </p>
+
+        <div class="formula-box">
+          <div class="formula-title">Impedance &amp; Voltage Referral Rules (<span class="math">K = N<sub>2</sub>/N<sub>1</sub></span>)</div>
+          <div class="eq-block">
+            <span class="math">R<sub>2</sub>&prime; = <span class="frac"><span>R<sub>2</sub></span><span>K<sup>2</sup></span></span></span>, &nbsp;
+            <span class="math">X<sub>2</sub>&prime; = <span class="frac"><span>X<sub>2</sub></span><span>K<sup>2</sup></span></span></span>, &nbsp;
+            <span class="math">V<sub>2</sub>&prime; = <span class="frac"><span>V<sub>2</sub></span><span>K</span></span></span>, &nbsp;
+            <span class="math">I<sub>2</sub>&prime; = K I<sub>2</sub></span>
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+            <span class="math">R<sub>01</sub> = R<sub>1</sub> + R<sub>2</sub>&prime;</span>, &nbsp;
+            <span class="math">X<sub>01</sub> = X<sub>1</sub> + X<sub>2</sub>&prime;</span>
+          </div>
+          <div class="eq-block" style="margin-top:0.35rem;">
+            <span class="math">R<sub>1</sub>&prime; = K<sup>2</sup> R<sub>1</sub></span>, &nbsp;
+            <span class="math">X<sub>1</sub>&prime; = K<sup>2</sup> X<sub>1</sub></span>, &nbsp;
+            <span class="math">R<sub>02</sub> = R<sub>2</sub> + K<sup>2</sup> R<sub>1</sub> = K<sup>2</sup> R<sub>01</sub></span>, &nbsp;
+            <span class="math">X<sub>02</sub> = X<sub>2</sub> + K<sup>2</sup> X<sub>1</sub> = K<sup>2</sup> X<sub>01</sub></span>
+          </div>
+        </div>
+
+        <div class="diagram-card">
+          <svg viewBox="0 0 650 225" width="630" aria-label="Exact and Approximate Equivalent Circuits Referred to Primary">
+            <!-- Top: Exact Equivalent Circuit -->
+            <g transform="translate(15, 5)">
+              <text x="150" y="14" fill="var(--svg-accent)" font-size="12" font-weight="bold">A. Exact Equivalent Circuit (Referred to Primary)</text>
+              <circle cx="20" cy="40" r="3.5" fill="none" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <circle cx="20" cy="185" r="3.5" fill="none" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <text x="6" y="115" fill="var(--svg-stroke)" font-size="12" font-weight="bold">V1</text>
+              <line x1="24" y1="40" x2="65" y2="40" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <text x="38" y="32" fill="var(--svg-accent)" font-size="11">I1</text>
+              <!-- R1 -->
+              <polyline points="65,40 71,33 78,47 85,33 92,47 98,40" fill="none" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <text x="74" y="26" fill="var(--svg-stroke)" font-size="10.5">R1</text>
+              <!-- jX1 -->
+              <path d="M105,40 C105,31 114,31 114,40 C114,31 123,31 123,40 C123,31 132,31 132,40" fill="none" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <line x1="98" y1="40" x2="105" y2="40" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <text x="108" y="26" fill="var(--svg-stroke)" font-size="10.5">jX1</text>
+              <line x1="132" y1="40" x2="295" y2="40" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+
+              <!-- Shunt Branch (R0 || jX0) -->
+              <line x1="185" y1="40" x2="185" y2="65" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+              <text x="192" y="56" fill="var(--svg-muted)" font-size="10">I0</text>
+              <line x1="160" y1="65" x2="210" y2="65" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+              <!-- R0 -->
+              <line x1="160" y1="65" x2="160" y2="85" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+              <polyline points="160,85 154,91 166,97 154,103 166,109 160,115" fill="none" stroke="var(--svg-warn)" stroke-width="1.6"/>
+              <text x="135" y="103" fill="var(--svg-warn)" font-size="10.5">R0</text>
+              <line x1="160" y1="115" x2="160" y2="155" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+              <!-- jX0 -->
+              <line x1="210" y1="65" x2="210" y2="85" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+              <path d="M210,85 C219,85 219,95 210,95 C219,95 219,105 210,105 C219,105 219,115 210,115" fill="none" stroke="var(--svg-accent)" stroke-width="1.6"/>
+              <text x="220" y="103" fill="var(--svg-accent)" font-size="10.5">jX0</text>
+              <line x1="210" y1="115" x2="210" y2="155" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+              <line x1="160" y1="155" x2="210" y2="155" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+              <line x1="185" y1="155" x2="185" y2="185" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+
+              <!-- Secondary Referred R2' and jX2' -->
+              <text x="255" y="32" fill="var(--svg-accent)" font-size="11">I2'</text>
+              <polyline points="295,40 301,33 308,47 315,33 322,47 328,40" fill="none" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <text x="303" y="26" fill="var(--svg-stroke)" font-size="10.5">R2'</text>
+              <path d="M335,40 C335,31 344,31 344,40 C344,31 353,31 353,40 C353,31 362,31 362,40" fill="none" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <line x1="328" y1="40" x2="335" y2="40" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <text x="338" y="26" fill="var(--svg-stroke)" font-size="10.5">jX2'</text>
+              <line x1="362" y1="40" x2="415" y2="40" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+
+              <!-- Load ZL' -->
+              <rect x="403" y="80" width="24" height="65" rx="3" fill="var(--svg-fill)" stroke="var(--svg-accent)" stroke-width="1.8"/>
+              <text x="433" y="115" fill="var(--svg-accent)" font-size="11" font-weight="bold">ZL'</text>
+              <line x1="415" y1="40" x2="415" y2="80" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <line x1="415" y1="145" x2="415" y2="185" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <text x="382" y="115" fill="var(--svg-stroke)" font-size="11">V2'</text>
+              <line x1="24" y1="185" x2="415" y2="185" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+
+              <!-- Note on Approximate Circuit -->
+              <rect x="468" y="45" width="155" height="125" rx="8" fill="none" stroke="var(--svg-muted)" stroke-dasharray="4,3"/>
+              <text x="478" y="68" fill="var(--svg-accent)" font-size="11" font-weight="bold">Approximate Circuit:</text>
+              <text x="478" y="88" fill="var(--svg-stroke)" font-size="10">Shift shunt branch (R0||jX0)</text>
+              <text x="478" y="103" fill="var(--svg-stroke)" font-size="10">to input terminals V1.</text>
+              <text x="478" y="126" fill="var(--svg-warn)" font-size="10.5" font-weight="600">R01 = R1 + R2'</text>
+              <text x="478" y="143" fill="var(--svg-warn)" font-size="10.5" font-weight="600">X01 = X1 + X2'</text>
+              <text x="478" y="160" fill="var(--svg-warn)" font-size="10.5" font-weight="600">Z01 = R01 + jX01</text>
+            </g>
+          </svg>
+          <div class="diagram-caption">Fig 4.1: Exact Equivalent Circuit referred to primary side (and lumped parameter definitions for the Approximate Equivalent Circuit).</div>
+        </div>
+
+        <h3>4.2 Voltage Regulation &amp; Step-by-Step Derivation</h3>
+        <p>
+          <strong>Definition:</strong> Voltage regulation is the change in secondary terminal voltage from no-load (<span class="math">E<sub>2</sub></span>) to full-load (<span class="math">V<sub>2</sub></span>) at a given power factor, expressed as a percentage of no-load secondary voltage <span class="math">E<sub>2</sub></span> (or sometimes full-load voltage <span class="math">V<sub>2</sub></span>):
+        </p>
+        <div class="formula-box">
+          <div class="formula-title">Percentage Voltage Regulation Definition</div>
+          <div class="eq-block">
+            <span class="math">% Regulation (down) = <span class="frac"><span>E<sub>2</sub> &minus; V<sub>2</sub></span><span>E<sub>2</sub></span></span> &times; 100%</span>
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+            <span class="math">% Regulation (up) = <span class="frac"><span>E<sub>2</sub> &minus; V<sub>2</sub></span><span>V<sub>2</sub></span></span> &times; 100%</span>
+          </div>
+        </div>
+
+        <div class="derivation-box">
+          <div class="derivation-header">📐 Derivation of Approximate Voltage Regulation Formula</div>
+          <p>Referring all quantities to the secondary side, the secondary phasor voltage equation for a lagging power factor angle <span class="math">&phi;<sub>2</sub></span> is:</p>
+          <div class="eq-block">
+            <span class="math"><span class="vec">E</span><sub>2</sub> = <span class="vec">V</span><sub>2</sub> + <span class="vec">I</span><sub>2</sub>(R<sub>02</sub> + jX<sub>02</sub>)</span>
+          </div>
+          <p>Taking <span class="math"><span class="vec">V</span><sub>2</sub></span> as the reference phasor along the horizontal axis (<span class="math"><span class="vec">V</span><sub>2</sub> = V<sub>2</sub> &ang; 0&deg;</span>) and <span class="math"><span class="vec">I</span><sub>2</sub> = I<sub>2</sub>(cos &phi;<sub>2</sub> &minus; j sin &phi;<sub>2</sub>)</span>:</p>
+          <div class="eq-block">
+            <span class="math"><span class="vec">E</span><sub>2</sub> = V<sub>2</sub> + I<sub>2</sub>(cos &phi;<sub>2</sub> &minus; j sin &phi;<sub>2</sub>)(R<sub>02</sub> + jX<sub>02</sub>)</span>
+          </div>
+          <div class="eq-block">
+            <span class="math"><span class="vec">E</span><sub>2</sub> = [V<sub>2</sub> + I<sub>2</sub> R<sub>02</sub> cos &phi;<sub>2</sub> + I<sub>2</sub> X<sub>02</sub> sin &phi;<sub>2</sub>] + j[I<sub>2</sub> X<sub>02</sub> cos &phi;<sub>2</sub> &minus; I<sub>2</sub> R<sub>02</sub> sin &phi;<sub>2</sub>]</span>
+          </div>
+          <p>Since the quadrature (imaginary) component is very small compared to the in-phase (real) component, the magnitude <span class="math">E<sub>2</sub></span> is closely approximated by its horizontal projection:</p>
+          <div class="eq-block">
+            <span class="math">E<sub>2</sub> &approx; V<sub>2</sub> + I<sub>2</sub> R<sub>02</sub> cos &phi;<sub>2</sub> + I<sub>2</sub> X<sub>02</sub> sin &phi;<sub>2</sub></span>
+          </div>
+          <p>Therefore, for any power factor (<strong>+</strong> for lagging PF, <strong>&minus;</strong> for leading PF):</p>
+          <div class="eq-block">
+            <span class="math">% Regulation = <span class="frac"><span>I<sub>2</sub>(R<sub>02</sub> cos &phi;<sub>2</sub> &plusmn; X<sub>02</sub> sin &phi;<sub>2</sub>)</span><span>E<sub>2</sub></span></span> &times; 100% = <span class="frac"><span>I<sub>1</sub>(R<sub>01</sub> cos &phi;<sub>2</sub> &plusmn; X<sub>01</sub> sin &phi;<sub>2</sub>)</span><span>V<sub>1</sub></span></span> &times; 100%</span>
+          </div>
+        </div>
+
+        <div class="formula-box">
+          <div class="formula-title">Special Conditions for Zero &amp; Maximum Voltage Regulation</div>
+          <ul>
+            <li><strong>Condition for Zero Voltage Regulation (<span class="math">E<sub>2</sub> = V<sub>2</sub></span>):</strong> Occurs only at a <strong>leading power factor</strong> when <span class="math">R<sub>02</sub> cos &phi;<sub>2</sub> &minus; X<sub>02</sub> sin &phi;<sub>2</sub> = 0</span>:
+              <span class="math">tan &phi;<sub>2</sub> = <span class="frac"><span>R<sub>02</sub></span><span>X<sub>02</sub></span></span></span> &nbsp;or&nbsp; <span class="math">cos &phi;<sub>2</sub> = <span class="frac"><span>X<sub>02</sub></span><span>Z<sub>02</sub></span></span></span> (leading).
+            </li>
+            <li><strong>Condition for Maximum Voltage Regulation:</strong> Differentiating regulation wrt <span class="math">&phi;<sub>2</sub></span> and setting to zero gives a <strong>lagging power factor</strong> where:
+              <span class="math">tan &phi;<sub>2</sub> = <span class="frac"><span>X<sub>02</sub></span><span>R<sub>02</sub></span></span></span> &nbsp;or&nbsp; <span class="math">cos &phi;<sub>2</sub> = <span class="frac"><span>R<sub>02</sub></span><span>Z<sub>02</sub></span></span></span> (lagging), giving <span class="math">% Reg<sub>max</sub> = <span class="frac"><span>I<sub>2</sub> Z<sub>02</sub></span><span>E<sub>2</sub></span></span> &times; 100%</span>.
+            </li>
+          </ul>
+        </div>
+
+        <!-- Solved Numerical 4.1 -->
+        <div class="problem-card">
+          <span class="problem-badge">Solved Numerical 4.1</span>
+          <div class="problem-statement">
+            A 100 kVA, 6600/250 V, 50 Hz single-phase transformer has <span class="math">R<sub>1</sub> = 3.4 &Omega;</span>, <span class="math">X<sub>1</sub> = 6.8 &Omega;</span>, <span class="math">R<sub>2</sub> = 0.0045 &Omega;</span>, and <span class="math">X<sub>2</sub> = 0.009 &Omega;</span>. Calculate: (a) Total resistance and reactance referred to the secondary side, and (b) Percentage voltage regulation at full load with <span class="math">0.8</span> lagging and <span class="math">0.8</span> leading power factors.
+          </div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Show Solution</button>
+          <div class="solution-body">
+            <p><strong>Given:</strong> <span class="math">S = 100,000 VA</span>, <span class="math">E<sub>1</sub> = 6600 V</span>, <span class="math">E<sub>2</sub> = 250 V</span>, <span class="math">K = 250/6600 = 0.03788</span>.</p>
+            <p><strong>(a) Equivalent Resistance &amp; Reactance Referred to Secondary:</strong></p>
+            <div class="eq-block">
+              <span class="math">R<sub>02</sub> = R<sub>2</sub> + K<sup>2</sup> R<sub>1</sub> = 0.0045 + (0.03788)<sup>2</sup> &times; 3.4 = 0.0045 + 0.00488 = <strong>0.00938 &Omega;</strong></span>
+            </div>
+            <div class="eq-block">
+              <span class="math">X<sub>02</sub> = X<sub>2</sub> + K<sup>2</sup> X<sub>1</sub> = 0.009 + (0.03788)<sup>2</sup> &times; 6.8 = 0.009 + 0.00976 = <strong>0.01876 &Omega;</strong></span>
+            </div>
+            <p><strong>(b) Full-Load Secondary Current (<span class="math">I<sub>2</sub></span>) &amp; Voltage Regulation:</strong></p>
+            <div class="eq-block">
+              <span class="math">I<sub>2</sub> = <span class="frac"><span>100,000</span><span>250</span></span> = 400 A</span>, &nbsp; <span class="math">cos &phi;<sub>2</sub> = 0.8</span>, &nbsp; <span class="math">sin &phi;<sub>2</sub> = 0.6</span>
+            </div>
+            <p><em>At 0.8 Lagging PF:</em></p>
+            <div class="eq-block">
+              <span class="math">% Reg = <span class="frac"><span>400(0.00938 &times; 0.8 + 0.01876 &times; 0.6)</span><span>250</span></span> &times; 100 = <span class="frac"><span>400(0.007504 + 0.011256)</span><span>250</span></span> &times; 100 = <strong>3.00%</strong></span>
+            </div>
+            <p><em>At 0.8 Leading PF:</em></p>
+            <div class="eq-block">
+              <span class="math">% Reg = <span class="frac"><span>400(0.007504 &minus; 0.011256)</span><span>250</span></span> &times; 100 = <strong>&minus;0.60%</strong></span> (terminal voltage rises slightly above no-load)
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           TOPIC 5: LOSSES, EFFICIENCY & CONDITION FOR MAXIMUM EFFICIENCY
+           ===================================================================== -->
+      <section class="topic-section" id="topic-5" data-keywords="losses efficiency condition for maximum efficiency derivation all day efficiency fractional load">
+        <span class="topic-tag">Topic 05</span>
+        <h2>5. Losses, Efficiency &amp; Condition for Maximum Efficiency</h2>
+
+        <h3>5.1 Transformer Losses &amp; Efficiency Formula</h3>
+        <ul>
+          <li><strong>Core / Iron Losses (<span class="math">P<sub>i</sub> = P<sub>h</sub> + P<sub>e</sub></span>):</strong> Occur in the magnetic core due to alternating flux. Since supply voltage and frequency are constant, core loss is treated as a <strong>constant loss</strong> independent of load.</li>
+          <li><strong>Copper Losses (<span class="math">P<sub>cu</sub> = I<sub>1</sub><sup>2</sup> R<sub>1</sub> + I<sub>2</sub><sup>2</sup> R<sub>2</sub> = I<sub>1</sub><sup>2</sup> R<sub>01</sub> = I<sub>2</sub><sup>2</sup> R<sub>02</sub></span>):</strong> Occur in primary and secondary windings due to load currents. This is a <strong>variable loss</strong> proportional to the square of the load current (<span class="math">P<sub>cu</sub> = x<sup>2</sup> P<sub>cu,fl</sub></span> at fractional load <span class="math">x</span>).</li>
+        </ul>
+
+        <div class="formula-box">
+          <div class="formula-title">Efficiency at Fractional Load <span class="math">x</span> (<span class="math">x = Load kVA / Rated kVA</span>)</div>
+          <div class="eq-block">
+            <span class="math">&eta; = <span class="frac"><span>Output Power</span><span>Output Power + Core Loss + Copper Loss</span></span> &times; 100% = <span class="frac"><span>x &middot; S &middot; cos &phi;<sub>2</sub></span><span>x &middot; S &middot; cos &phi;<sub>2</sub> + P<sub>i</sub> + x<sup>2</sup> P<sub>cu,fl</sub></span></span> &times; 100%</span>
+          </div>
+          <small style="color: var(--text-muted);">Where <span class="math">S</span> = rated VA (or kVA &times; 1000), <span class="math">P<sub>i</sub></span> = constant iron loss (W), and <span class="math">P<sub>cu,fl</sub></span> = full-load copper loss (W).</small>
+        </div>
+
+        <h3>5.2 Derivation of Condition for Maximum Efficiency</h3>
+        <div class="derivation-box">
+          <div class="derivation-header">📐 Calculus Derivation of Maximum Efficiency Condition</div>
+          <p>At secondary terminal voltage <span class="math">V<sub>2</sub></span>, load current <span class="math">I<sub>2</sub></span>, and power factor <span class="math">cos &phi;<sub>2</sub></span>, transformer efficiency is:</p>
+          <div class="eq-block">
+            <span class="math">&eta; = <span class="frac"><span>V<sub>2</sub> I<sub>2</sub> cos &phi;<sub>2</sub></span><span>V<sub>2</sub> I<sub>2</sub> cos &phi;<sub>2</sub> + P<sub>i</sub> + I<sub>2</sub><sup>2</sup> R<sub>02</sub></span></span></span>
+          </div>
+          <p>Dividing numerator and denominator by <span class="math">I<sub>2</sub></span>:</p>
+          <div class="eq-block">
+            <span class="math">&eta; = <span class="frac"><span>V<sub>2</sub> cos &phi;<sub>2</sub></span><span>V<sub>2</sub> cos &phi;<sub>2</sub> + <span class="frac"><span>P<sub>i</sub></span><span>I<sub>2</sub></span></span> + I<sub>2</sub> R<sub>02</sub></span></span></span>
+          </div>
+          <p>For a fixed power factor and terminal voltage, <span class="math">&eta;</span> is maximum when the denominator <span class="math">D = V<sub>2</sub> cos &phi;<sub>2</sub> + P<sub>i</sub> I<sub>2</sub><sup>&minus;1</sup> + I<sub>2</sub> R<sub>02</sub></span> is minimum. Differentiating <span class="math">D</span> with respect to <span class="math">I<sub>2</sub></span> and equating to zero:</p>
+          <div class="eq-block">
+            <span class="math"><span class="frac"><span>dD</span><span>dI<sub>2</sub></span></span> = 0 &minus; <span class="frac"><span>P<sub>i</sub></span><span>I<sub>2</sub><sup>2</sup></span></span> + R<sub>02</sub> = 0 &rArr; <strong>I<sub>2</sub><sup>2</sup> R<sub>02</sub> = P<sub>i</sub></strong></span>
+          </div>
+          <p><strong>Conclusion:</strong> Transformer efficiency is maximum at any given power factor when <strong>Variable Copper Loss equals Constant Core Loss</strong>.</p>
+          <div class="eq-block">
+            <span class="math">I<sub>2(max &eta;)</sub> = <span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body"><span class="frac"><span>P<sub>i</sub></span><span>R<sub>02</sub></span></span></span></span></span>
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+            <span class="math">x<sub>max &eta;</sub> = <span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body"><span class="frac"><span>P<sub>i</sub></span><span>P<sub>cu,fl</sub></span></span></span></span></span>
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+            <span class="math">kVA<sub>max &eta;</sub> = Rated kVA &times; <span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body"><span class="frac"><span>P<sub>i</sub></span><span>P<sub>cu,fl</sub></span></span></span></span></span>
+          </div>
+        </div>
+
+        <h3>5.3 All-Day (Energy) Efficiency (<span class="math">&eta;<sub>all-day</sub></span>)</h3>
+        <p>
+          Distribution transformers remain energized 24 hours a day (incurring continuous core loss <span class="math">P<sub>i</sub></span>), while their load fluctuates throughout the day. Their performance is judged by <strong>all-day efficiency</strong>:
+        </p>
+        <div class="formula-box">
+          <div class="formula-title">All-Day Efficiency Formula</div>
+          <div class="eq-block">
+            <span class="math">&eta;<sub>all-day</sub> = <span class="frac"><span>Total Output Energy in kWh over 24 hours</span><span>Total Output Energy in kWh + Total Energy Losses in kWh over 24 hours</span></span> &times; 100%</span>
+          </div>
+        </div>
+
+        <!-- Solved Numerical 5.1 -->
+        <div class="problem-card">
+          <span class="problem-badge">Solved Numerical 5.1</span>
+          <div class="problem-statement">
+            A 50 kVA single-phase transformer has a core loss of <span class="math">500 W</span> and a full-load copper loss of <span class="math">900 W</span>. Calculate: (a) Efficiency at full load and half load at <span class="math">0.8</span> lagging power factor, (b) Load kVA at which maximum efficiency occurs, and (c) Maximum efficiency at <span class="math">0.8</span> power factor.
+          </div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Show Solution</button>
+          <div class="solution-body">
+            <p><strong>Given:</strong> <span class="math">S = 50 kVA = 50,000 VA</span>, <span class="math">P<sub>i</sub> = 500 W</span>, <span class="math">P<sub>cu,fl</sub> = 900 W</span>, <span class="math">cos &phi;<sub>2</sub> = 0.8</span>.</p>
+            <p><strong>(a) Efficiency at Full Load (<span class="math">x = 1</span>) and Half Load (<span class="math">x = 0.5</span>):</strong></p>
+            <div class="eq-block">
+              <span class="math">&eta;<sub>fl</sub> = <span class="frac"><span>1 &times; 50,000 &times; 0.8</span><span>(1 &times; 50,000 &times; 0.8) + 500 + 1<sup>2</sup>(900)</span></span> &times; 100 = <span class="frac"><span>40,000</span><span>41,400</span></span> &times; 100 = <strong>96.62%</strong></span>
+            </div>
+            <div class="eq-block">
+              <span class="math">&eta;<sub>0.5</sub> = <span class="frac"><span>0.5 &times; 50,000 &times; 0.8</span><span>(0.5 &times; 50,000 &times; 0.8) + 500 + (0.5)<sup>2</sup>(900)</span></span> &times; 100 = <span class="frac"><span>20,000</span><span>20,000 + 500 + 225</span></span> &times; 100 = <strong>96.50%</strong></span>
+            </div>
+            <p><strong>(b) Load kVA for Maximum Efficiency:</strong></p>
+            <div class="eq-block">
+              <span class="math">kVA<sub>max &eta;</sub> = 50 &times; <span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body"><span class="frac"><span>500</span><span>900</span></span></span></span> = 50 &times; 0.7454 = <strong>37.27 kVA</strong></span>
+            </div>
+            <p><strong>(c) Maximum Efficiency (where <span class="math">P<sub>cu</sub> = P<sub>i</sub> = 500 W</span>):</strong></p>
+            <div class="eq-block">
+              <span class="math">&eta;<sub>max</sub> = <span class="frac"><span>37,270 &times; 0.8</span><span>(37,270 &times; 0.8) + 500 + 500</span></span> &times; 100 = <span class="frac"><span>29,816</span><span>30,816</span></span> &times; 100 = <strong>96.75%</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Solved Numerical 5.2 -->
+        <div class="problem-card">
+          <span class="problem-badge">Solved Numerical 5.2 (All-Day Efficiency)</span>
+          <div class="problem-statement">
+            A 100 kVA distribution transformer has a core loss of <span class="math">1 kW</span> and a full-load copper loss of <span class="math">2 kW</span>. Its daily load cycle is: 6 hours at full load (0.8 PF), 8 hours at half load (0.9 PF), 4 hours at quarter load (0.85 PF), and 6 hours at no load. Determine its all-day efficiency.
+          </div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Show Solution</button>
+          <div class="solution-body">
+            <p><strong>1. Total Output Energy in 24 Hours (kWh):</strong></p>
+            <ul>
+              <li>6 hrs @ 100 kVA, 0.8 PF: <span class="math">100 &times; 0.8 &times; 6 = 480 kWh</span></li>
+              <li>8 hrs @ 50 kVA, 0.9 PF: <span class="math">50 &times; 0.9 &times; 8 = 360 kWh</span></li>
+              <li>4 hrs @ 25 kVA, 0.85 PF: <span class="math">25 &times; 0.85 &times; 4 = 85 kWh</span></li>
+              <li>6 hrs @ No-load: <span class="math">0 kWh</span></li>
+              <li><strong>Total Output Energy</strong> = <span class="math">480 + 360 + 85 = 925 kWh</span></li>
+            </ul>
+            <p><strong>2. Total Energy Losses in 24 Hours (kWh):</strong></p>
+            <ul>
+              <li>Core loss energy (24 hrs continuous): <span class="math">1 kW &times; 24 h = 24 kWh</span></li>
+              <li>Copper loss energy (<span class="math">x<sup>2</sup> P<sub>cu,fl</sub> &times; hours</span>):
+                <br><span class="math">(1<sup>2</sup> &times; 2 &times; 6) + (0.5<sup>2</sup> &times; 2 &times; 8) + (0.25<sup>2</sup> &times; 2 &times; 4) + 0 = 12 + 4 + 0.5 = 16.5 kWh</span>
+              </li>
+              <li><strong>Total Energy Losses</strong> = <span class="math">24 + 16.5 = 40.5 kWh</span></li>
+            </ul>
+            <p><strong>3. All-Day Efficiency:</strong></p>
+            <div class="eq-block">
+              <span class="math">&eta;<sub>all-day</sub> = <span class="frac"><span>925</span><span>925 + 40.5</span></span> &times; 100 = <span class="frac"><span>925</span><span>965.5</span></span> &times; 100 = <strong>95.81%</strong></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           TOPIC 6: TESTING OF TRANSFORMERS & SEPARATION OF LOSSES
+           ===================================================================== -->
+      <section class="topic-section" id="topic-6" data-keywords="testing polarity test oc test open circuit sc test short circuit sumpner back to back separation of iron losses hysteresis eddy current">
+        <span class="topic-tag">Topic 06</span>
+        <h2>6. Testing of Transformers &amp; Separation of Iron Losses</h2>
+
+        <h3>6.1 Polarity Test (Subtractive vs. Additive Polarity)</h3>
+        <p>
+          The polarity test identifies the relative instantaneous polarities of primary and secondary terminals (marked with dots) before connecting transformers in <strong>parallel</strong> or in a <strong>three-phase bank</strong>. Wrong polarity causes a dead short circuit across secondary windings.
+        </p>
+        <div class="diagram-card">
+          <svg viewBox="0 0 600 185" width="580" aria-label="Transformer Polarity Test Setup">
+            <text x="175" y="16" fill="var(--svg-accent)" font-size="12" font-weight="bold">Polarity Test Connection Diagram</text>
+            <!-- AC Supply -->
+            <circle cx="45" cy="95" r="18" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+            <path d="M35,95 Q40,83 45,95 T55,95" fill="none" stroke="var(--svg-accent)" stroke-width="1.8"/>
+            <text x="12" y="100" fill="var(--svg-stroke)" font-size="11">AC</text>
+
+            <!-- Primary Winding -->
+            <line x1="45" y1="77" x2="45" y2="42" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+            <line x1="45" y1="42" x2="175" y2="42" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+            <circle cx="175" cy="42" r="4" fill="var(--svg-accent)"/>
+            <text x="155" y="34" fill="var(--svg-accent)" font-size="11" font-weight="bold">A1 (•)</text>
+            <path d="M175,46 C188,46 188,62 175,62 C188,62 188,78 175,78 C188,78 188,94 175,94 C188,94 188,110 175,110 C188,110 188,126 175,126" fill="none" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <circle cx="175" cy="130" r="4" fill="var(--svg-stroke)"/>
+            <text x="155" y="146" fill="var(--svg-stroke)" font-size="11">A2</text>
+            <polyline points="175,130 45,130 45,113" fill="none" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+
+            <!-- Voltmeter V1 -->
+            <circle cx="105" cy="86" r="14" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+            <text x="98" y="90" fill="var(--svg-stroke)" font-size="11" font-weight="bold">V1</text>
+            <line x1="105" y1="42" x2="105" y2="72" stroke="var(--svg-stroke)" stroke-width="1.4"/>
+            <line x1="105" y1="100" x2="105" y2="130" stroke="var(--svg-stroke)" stroke-width="1.4"/>
+
+            <!-- Core Lines -->
+            <line x1="205" y1="35" x2="205" y2="138" stroke="var(--svg-muted)" stroke-width="2.2"/>
+            <line x1="213" y1="35" x2="213" y2="138" stroke="var(--svg-muted)" stroke-width="2.2"/>
+
+            <!-- Secondary Winding -->
+            <circle cx="240" cy="42" r="4" fill="var(--svg-accent)"/>
+            <text x="248" y="34" fill="var(--svg-accent)" font-size="11" font-weight="bold">a1</text>
+            <path d="M240,46 C227,46 227,62 240,62 C227,62 227,78 240,78 C227,78 227,94 240,94 C227,94 227,110 240,110 C227,110 227,126 240,126" fill="none" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <circle cx="240" cy="130" r="4" fill="var(--svg-stroke)"/>
+            <text x="248" y="146" fill="var(--svg-stroke)" font-size="11">a2</text>
+
+            <!-- Jumper A1 to a1 -->
+            <line x1="175" y1="42" x2="240" y2="42" stroke="var(--svg-warn)" stroke-width="2" stroke-dasharray="4,2"/>
+            <text x="193" y="28" fill="var(--svg-warn)" font-size="10">Jumper</text>
+
+            <!-- Voltmeter V2 across secondary -->
+            <circle cx="305" cy="86" r="14" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+            <text x="298" y="90" fill="var(--svg-stroke)" font-size="11" font-weight="bold">V2</text>
+            <polyline points="240,42 305,42 305,72" fill="none" stroke="var(--svg-stroke)" stroke-width="1.4"/>
+            <polyline points="240,130 305,130 305,100" fill="none" stroke="var(--svg-stroke)" stroke-width="1.4"/>
+
+            <!-- Voltmeter V3 between A2 and a2 -->
+            <circle cx="209" cy="162" r="14" fill="var(--svg-fill)" stroke="var(--svg-accent)" stroke-width="1.8"/>
+            <text x="202" y="166" fill="var(--svg-accent)" font-size="11" font-weight="bold">V3</text>
+            <polyline points="175,130 175,162 195,162" fill="none" stroke="var(--svg-accent)" stroke-width="1.6"/>
+            <polyline points="240,130 240,162 223,162" fill="none" stroke="var(--svg-accent)" stroke-width="1.6"/>
+
+            <!-- Decision Box -->
+            <rect x="355" y="42" width="230" height="115" rx="8" fill="none" stroke="var(--svg-muted)" stroke-dasharray="4,3"/>
+            <text x="368" y="66" fill="var(--svg-accent)" font-size="11" font-weight="bold">If V3 = V1 &minus; V2:</text>
+            <text x="368" y="83" fill="var(--svg-stroke)" font-size="10.5">Subtractive Polarity (a1 has dot)</text>
+            <text x="368" y="110" fill="var(--svg-warn)" font-size="11" font-weight="bold">If V3 = V1 + V2:</text>
+            <text x="368" y="127" fill="var(--svg-stroke)" font-size="10.5">Additive Polarity (a2 has dot)</text>
+          </svg>
+          <div class="diagram-caption">Fig 6.1: Polarity Test circuit. Connecting A1 to a1 and measuring V3 across A2–a2 determines subtractive vs. additive polarity.</div>
+        </div>
+
+        <h3>6.2 Open-Circuit (OC) Test &amp; Short-Circuit (SC) Test</h3>
+        <div class="diagram-grid">
+          <!-- OC Test SVG -->
+          <div class="diagram-card">
+            <svg viewBox="0 0 290 190" width="275" aria-label="Open Circuit Test Diagram">
+              <text x="35" y="16" fill="var(--svg-accent)" font-size="11.5" font-weight="bold">A. Open-Circuit (OC) Test (LV Side)</text>
+              <text x="8" y="98" fill="var(--svg-stroke)" font-size="10">Rated V1, f</text>
+              <!-- Ammeter A -->
+              <circle cx="72" cy="45" r="11" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+              <text x="68" y="49" fill="var(--svg-stroke)" font-size="10" font-weight="bold">A</text>
+              <!-- Wattmeter W0 -->
+              <rect x="102" y="34" width="28" height="22" rx="3" fill="var(--svg-fill)" stroke="var(--svg-warn)" stroke-width="1.8"/>
+              <text x="108" y="49" fill="var(--svg-warn)" font-size="10" font-weight="bold">W0</text>
+              <line x1="116" y1="56" x2="116" y2="145" stroke="var(--svg-warn)" stroke-width="1.2" stroke-dasharray="2,2"/>
+              <!-- Voltmeter V -->
+              <circle cx="155" cy="95" r="11" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+              <text x="151" y="99" fill="var(--svg-stroke)" font-size="10" font-weight="bold">V</text>
+              <line x1="155" y1="45" x2="155" y2="84" stroke="var(--svg-stroke)" stroke-width="1.4"/>
+              <line x1="155" y1="106" x2="155" y2="145" stroke="var(--svg-stroke)" stroke-width="1.4"/>
+              <!-- Wiring -->
+              <line x1="45" y1="45" x2="61" y2="45" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+              <line x1="83" y1="45" x2="102" y2="45" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+              <line x1="130" y1="45" x2="195" y2="45" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+              <!-- LV Winding -->
+              <path d="M195,45 C185,45 185,62 195,62 C185,62 185,79 195,79 C185,79 185,96 195,96 C185,96 185,113 195,113 C185,113 185,130 195,130" fill="none" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <polyline points="195,130 195,145 45,145" fill="none" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+              <text x="172" y="160" fill="var(--svg-accent)" font-size="10" font-weight="bold">LV</text>
+              <!-- Core -->
+              <line x1="210" y1="45" x2="210" y2="140" stroke="var(--svg-muted)" stroke-width="2"/>
+              <line x1="216" y1="45" x2="216" y2="140" stroke="var(--svg-muted)" stroke-width="2"/>
+              <!-- HV Open -->
+              <path d="M232,45 C242,45 242,62 232,62 C242,62 242,79 232,79 C242,79 242,96 232,96 C242,96 242,113 232,113 C242,113 242,130 232,130" fill="none" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <circle cx="262" cy="45" r="3" fill="none" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+              <circle cx="262" cy="130" r="3" fill="none" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+              <line x1="232" y1="45" x2="259" y2="45" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+              <line x1="232" y1="130" x2="259" y2="130" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+              <text x="234" y="160" fill="var(--svg-warn)" font-size="10" font-weight="bold">HV (Open)</text>
+            </svg>
+          </div>
+
+          <!-- SC Test SVG -->
+          <div class="diagram-card">
+            <svg viewBox="0 0 290 190" width="275" aria-label="Short Circuit Test Diagram">
+              <text x="30" y="16" fill="var(--svg-accent)" font-size="11.5" font-weight="bold">B. Short-Circuit (SC) Test (HV Side)</text>
+              <text x="5" y="98" fill="var(--svg-stroke)" font-size="10">Reduced Vsc</text>
+              <!-- Ammeter A -->
+              <circle cx="75" cy="45" r="11" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+              <text x="71" y="49" fill="var(--svg-stroke)" font-size="10" font-weight="bold">A</text>
+              <!-- Wattmeter Wsc -->
+              <rect x="104" y="34" width="30" height="22" rx="3" fill="var(--svg-fill)" stroke="var(--svg-warn)" stroke-width="1.8"/>
+              <text x="108" y="49" fill="var(--svg-warn)" font-size="9.5" font-weight="bold">Wsc</text>
+              <line x1="119" y1="56" x2="119" y2="145" stroke="var(--svg-warn)" stroke-width="1.2" stroke-dasharray="2,2"/>
+              <!-- Voltmeter V -->
+              <circle cx="158" cy="95" r="11" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+              <text x="154" y="99" fill="var(--svg-stroke)" font-size="10" font-weight="bold">V</text>
+              <line x1="158" y1="45" x2="158" y2="84" stroke="var(--svg-stroke)" stroke-width="1.4"/>
+              <line x1="158" y1="106" x2="158" y2="145" stroke="var(--svg-stroke)" stroke-width="1.4"/>
+              <!-- Wiring -->
+              <line x1="48" y1="45" x2="64" y2="45" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+              <line x1="86" y1="45" x2="104" y2="45" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+              <line x1="134" y1="45" x2="195" y2="45" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+              <!-- HV Winding -->
+              <path d="M195,45 C185,45 185,62 195,62 C185,62 185,79 195,79 C185,79 185,96 195,96 C185,96 185,113 195,113 C185,113 185,130 195,130" fill="none" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <polyline points="195,130 195,145 48,145" fill="none" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+              <text x="172" y="160" fill="var(--svg-accent)" font-size="10" font-weight="bold">HV</text>
+              <!-- Core -->
+              <line x1="210" y1="45" x2="210" y2="140" stroke="var(--svg-muted)" stroke-width="2"/>
+              <line x1="216" y1="45" x2="216" y2="140" stroke="var(--svg-muted)" stroke-width="2"/>
+              <!-- LV Shorted -->
+              <path d="M232,45 C242,45 242,62 232,62 C242,62 242,79 232,79 C242,79 242,96 232,96 C242,96 242,113 232,113 C242,113 242,130 232,130" fill="none" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <polyline points="232,45 262,45 262,130 232,130" fill="none" stroke="var(--svg-warn)" stroke-width="2.4"/>
+              <text x="226" y="160" fill="var(--svg-warn)" font-size="10" font-weight="bold">LV (Shorted)</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Open-Circuit (OC) Test</th>
+                <th>Short-Circuit (SC) Test</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Test Side &amp; Condition</strong></td>
+                <td>Performed on <strong>LV side</strong> at rated voltage <span class="math">V<sub>0</sub></span> and rated frequency <span class="math">f</span>; HV side kept open. (Safer &amp; easier to get rated LV supply).</td>
+                <td>Performed on <strong>HV side</strong> at reduced voltage <span class="math">V<sub>sc</sub></span> (5%–10% of rated) adjusted to circulate rated current <span class="math">I<sub>sc</sub></span>; LV side solidly shorted. (Lower current easier to measure).</td>
+              </tr>
+              <tr>
+                <td><strong>Wattmeter Reading</strong></td>
+                <td><span class="math">W<sub>0</sub> = P<sub>i</sub></span> (Constant Core / Iron Loss; no-load copper loss <span class="math">I<sub>0</sub><sup>2</sup> R<sub>1</sub></span> is negligible).</td>
+                <td><span class="math">W<sub>sc</sub> = P<sub>cu,fl</sub></span> (Full-load Copper Loss; core loss is negligible as flux is &lt; 10% of normal).</td>
+              </tr>
+              <tr>
+                <td><strong>Calculated Circuit Parameters</strong></td>
+                <td>
+                  <span class="math">cos &phi;<sub>0</sub> = <span class="frac"><span>W<sub>0</sub></span><span>V<sub>0</sub> I<sub>0</sub></span></span></span><br>
+                  <span class="math">I<sub>w</sub> = I<sub>0</sub> cos &phi;<sub>0</sub></span>, &nbsp; <span class="math">I<sub>&mu;</sub> = I<sub>0</sub> sin &phi;<sub>0</sub></span><br>
+                  <span class="math">R<sub>0</sub> = <span class="frac"><span>V<sub>0</sub></span><span>I<sub>w</sub></span></span></span>, &nbsp; <span class="math">X<sub>0</sub> = <span class="frac"><span>V<sub>0</sub></span><span>I<sub>&mu;</sub></span></span></span> (referred to LV side)
+                </td>
+                <td>
+                  <span class="math">Z<sub>01</sub> = <span class="frac"><span>V<sub>sc</sub></span><span>I<sub>sc</sub></span></span></span><br>
+                  <span class="math">R<sub>01</sub> = <span class="frac"><span>W<sub>sc</sub></span><span>I<sub>sc</sub><sup>2</sup></span></span></span><br>
+                  <span class="math">X<sub>01</sub> = <span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">Z<sub>01</sub><sup>2</sup> &minus; R<sub>01</sub><sup>2</sup></span></span></span> (referred to HV side)
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>6.3 Sumpner’s (Back-to-Back) Test</h3>
+        <p>
+          While OC and SC tests measure losses individually without subjecting the transformer to simultaneous full voltage and full current, <strong>Sumpner’s test</strong> performs a full-load <strong>heat run (temperature rise) test</strong> on two identical transformers while drawing only the total losses of both transformers from the mains.
+        </p>
+
+        <div class="diagram-card">
+          <svg viewBox="0 0 640 215" width="620" aria-label="Sumpner's Back-to-Back Test Circuit">
+            <text x="175" y="16" fill="var(--svg-accent)" font-size="12" font-weight="bold">Sumpner's (Back-to-Back) Test on Two Identical Transformers</text>
+            <!-- Main Supply Rated V1, f -->
+            <text x="10" y="95" fill="var(--svg-stroke)" font-size="11" font-weight="bold">Rated V1, f</text>
+            <line x1="72" y1="45" x2="105" y2="45" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+            <!-- Wattmeter W1 -->
+            <rect x="105" y="34" width="32" height="22" rx="3" fill="var(--svg-fill)" stroke="var(--svg-warn)" stroke-width="1.8"/>
+            <text x="112" y="49" fill="var(--svg-warn)" font-size="10" font-weight="bold">W1</text>
+            <line x1="121" y1="56" x2="121" y2="175" stroke="var(--svg-warn)" stroke-width="1.2" stroke-dasharray="2,2"/>
+            <line x1="137" y1="45" x2="215" y2="45" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+
+            <!-- Primary 1 & Primary 2 in parallel -->
+            <line x1="175" y1="45" x2="175" y2="62" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+            <path d="M175,62 C166,62 166,74 175,74 C166,74 166,86 175,86 C166,86 166,98 175,98" fill="none" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+            <line x1="175" y1="98" x2="175" y2="175" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+            <text x="148" y="84" fill="var(--svg-muted)" font-size="10">Tx 1</text>
+
+            <line x1="215" y1="45" x2="215" y2="118" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+            <path d="M215,118 C206,118 206,130 215,130 C206,130 206,142 215,142 C206,142 206,154 215,154" fill="none" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+            <line x1="215" y1="154" x2="215" y2="175" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+            <text x="188" y="140" fill="var(--svg-muted)" font-size="10">Tx 2</text>
+            <line x1="72" y1="175" x2="215" y2="175" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+
+            <!-- Core lines -->
+            <line x1="232" y1="55" x2="232" y2="165" stroke="var(--svg-muted)" stroke-width="2"/>
+            <line x1="238" y1="55" x2="238" y2="165" stroke="var(--svg-muted)" stroke-width="2"/>
+
+            <!-- Secondary 1 & Secondary 2 in Phase Opposition -->
+            <path d="M256,62 C265,62 265,74 256,74 C265,74 265,86 256,86 C265,86 265,98 256,98" fill="none" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+            <path d="M256,118 C265,118 265,130 256,130 C265,130 265,142 256,142 C265,142 265,154 256,154" fill="none" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+            <!-- Opposition tie between bottom of Sec 1 and bottom of Sec 2 -->
+            <line x1="256" y1="98" x2="256" y2="118" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+            <text x="268" y="82" fill="var(--svg-accent)" font-size="10">+ E2 −</text>
+            <text x="268" y="140" fill="var(--svg-accent)" font-size="10">− E2 +</text>
+
+            <!-- Secondary Loop with Auxiliary Regulating Tx, A2, W2 -->
+            <line x1="256" y1="62" x2="365" y2="62" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+            <circle cx="330" cy="62" r="10" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+            <text x="324" y="66" fill="var(--svg-stroke)" font-size="9.5" font-weight="bold">A2</text>
+
+            <rect x="365" y="51" width="32" height="22" rx="3" fill="var(--svg-fill)" stroke="var(--svg-warn)" stroke-width="1.8"/>
+            <text x="372" y="66" fill="var(--svg-warn)" font-size="10" font-weight="bold">W2</text>
+            <line x1="381" y1="73" x2="381" y2="154" stroke="var(--svg-warn)" stroke-width="1.2" stroke-dasharray="2,2"/>
+
+            <!-- Auxiliary Low-Voltage Regulating Transformer -->
+            <polyline points="397,62 435,62 435,88" fill="none" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+            <rect x="415" y="88" width="40" height="40" rx="5" fill="var(--svg-fill)" stroke="var(--svg-accent)" stroke-width="1.8"/>
+            <text x="421" y="106" fill="var(--svg-accent)" font-size="9" font-weight="bold">Aux.</text>
+            <text x="423" y="119" fill="var(--svg-accent)" font-size="9" font-weight="bold">Tx</text>
+            <polyline points="435,128 435,154 256,154" fill="none" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+
+            <!-- Summary Note -->
+            <rect x="475" y="50" width="152" height="112" rx="8" fill="none" stroke="var(--svg-muted)" stroke-dasharray="4,3"/>
+            <text x="485" y="74" fill="var(--svg-warn)" font-size="11" font-weight="bold">W1 = 2 · Pi</text>
+            <text x="485" y="90" fill="var(--svg-stroke)" font-size="10">(Core loss of both)</text>
+            <text x="485" y="116" fill="var(--svg-warn)" font-size="11" font-weight="bold">W2 = 2 · Pcu,fl</text>
+            <text x="485" y="132" fill="var(--svg-stroke)" font-size="10">(Full-load Cu loss</text>
+            <text x="485" y="146" fill="var(--svg-stroke)" font-size="10">of both machines)</text>
+          </svg>
+          <div class="diagram-caption">Fig 6.2: Sumpner’s Back-to-Back Test. Primaries in parallel measure total core loss (W1); opposed secondaries excited by an auxiliary low-voltage transformer circulate full-load current to measure copper loss (W2).</div>
+        </div>
+
+        <h3>6.4 Separation of Iron Losses (Hysteresis vs. Eddy Current Loss)</h3>
+        <p>
+          Total core loss <span class="math">P<sub>i</sub></span> consists of hysteresis loss (<span class="math">P<sub>h</sub> = K<sub>h</sub> B<sub>m</sub><sup>1.6</sup> f</span>) and eddy current loss (<span class="math">P<sub>e</sub> = K<sub>e</sub> B<sub>m</sub><sup>2</sup> f<sup>2</sup></span>). From the EMF equation <span class="math">V<sub>1</sub> &approx; E<sub>1</sub> = 4.44 f N<sub>1</sub> B<sub>m</sub> A<sub>i</sub></span>, maximum flux density <span class="math">B<sub>m</sub></span> is proportional to <span class="math">V<sub>1</sub> / f</span>.
+        </p>
+        <div class="derivation-box">
+          <div class="derivation-header">📐 Separating <span class="math">P<sub>h</sub></span> and <span class="math">P<sub>e</sub></span> by Maintaining Constant <span class="math">V/f</span></div>
+          <p>If no-load tests are conducted at two different frequencies (<span class="math">f<sub>1</sub>, f<sub>2</sub></span>) while adjusting the applied voltage proportionally so that the ratio <strong><span class="math">V / f = constant</span></strong>, then maximum flux density <span class="math">B<sub>m</sub></span> remains constant. Consequently:</p>
+          <div class="eq-block">
+            <span class="math">P<sub>i</sub> = P<sub>h</sub> + P<sub>e</sub> = A f + B f<sup>2</sup></span>
+          </div>
+          <p>Dividing throughout by frequency <span class="math">f</span> yields a straight-line equation:</p>
+          <div class="eq-block">
+            <span class="math"><span class="frac"><span>P<sub>i</sub></span><span>f</span></span> = A + B f</span>
+          </div>
+          <p>Plotting <span class="math">P<sub>i</sub> / f</span> on the y-axis against <span class="math">f</span> on the x-axis gives a straight line with y-intercept <span class="math">A</span> and slope <span class="math">B</span>. At any operating frequency <span class="math">f</span>:</p>
+          <div class="eq-block">
+            <span class="math">P<sub>h</sub> = A f</span> &nbsp;&nbsp;and&nbsp;&nbsp; <span class="math">P<sub>e</sub> = B f<sup>2</sup></span>
+          </div>
+        </div>
+
+        <!-- Solved Numerical 6.1 (OC & SC Test) -->
+        <div class="problem-card">
+          <span class="problem-badge">Solved Numerical 6.1 (OC &amp; SC Test)</span>
+          <div class="problem-statement">
+            The following test results were obtained on a 20 kVA, 2200/220 V, 50 Hz single-phase transformer:<br>
+            • <strong>OC Test (LV side):</strong> <span class="math">220 V</span>, <span class="math">1.4 A</span>, <span class="math">160 W</span><br>
+            • <strong>SC Test (HV side):</strong> <span class="math">80 V</span>, <span class="math">9.09 A</span> (rated), <span class="math">320 W</span><br>
+            Determine: (a) Equivalent circuit parameters referred to HV side, and (b) Full-load efficiency and percentage voltage regulation at <span class="math">0.8</span> lagging power factor.
+          </div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Show Solution</button>
+          <div class="solution-body">
+            <p><strong>Given:</strong> <span class="math">S = 20,000 VA</span>, <span class="math">K = 220/2200 = 0.1</span>, <span class="math">P<sub>i</sub> = W<sub>0</sub> = 160 W</span>, <span class="math">P<sub>cu,fl</sub> = W<sub>sc</sub> = 320 W</span>.</p>
+            <p><strong>(a) Equivalent Circuit Parameters Referred to HV Side:</strong></p>
+            <p><em>1. From OC Test (measured on LV side, then referred to HV by dividing by <span class="math">K<sup>2</sup></span>):</em></p>
+            <div class="eq-block">
+              <span class="math">cos &phi;<sub>0</sub> = <span class="frac"><span>160</span><span>220 &times; 1.4</span></span> = 0.5195 &rArr; sin &phi;<sub>0</sub> = 0.8545</span>
+            </div>
+            <div class="eq-block">
+              <span class="math">I<sub>w(LV)</sub> = 1.4 &times; 0.5195 = 0.7273 A &rArr; R<sub>0(LV)</sub> = <span class="frac"><span>220</span><span>0.7273</span></span> = 302.5 &Omega;</span>
+            </div>
+            <div class="eq-block">
+              <span class="math">I<sub>&mu;(LV)</sub> = 1.4 &times; 0.8545 = 1.1963 A &rArr; X<sub>0(LV)</sub> = <span class="frac"><span>220</span><span>1.1963</span></span> = 183.9 &Omega;</span>
+            </div>
+            <p>Referring shunt parameters to HV side (<span class="math">K = 0.1 &rArr; K<sup>2</sup> = 0.01</span>):</p>
+            <div class="eq-block">
+              <span class="math">R<sub>0(HV)</sub> = <span class="frac"><span>302.5</span><span>0.01</span></span> = <strong>30.25 k&Omega;</strong></span>
+              &nbsp;&nbsp;|&nbsp;&nbsp;
+              <span class="math">X<sub>0(HV)</sub> = <span class="frac"><span>183.9</span><span>0.01</span></span> = <strong>18.39 k&Omega;</strong></span>
+            </div>
+            <p><em>2. From SC Test (already on HV side):</em></p>
+            <div class="eq-block">
+              <span class="math">Z<sub>01</sub> = <span class="frac"><span>80</span><span>9.09</span></span> = <strong>8.80 &Omega;</strong></span>, &nbsp;
+              <span class="math">R<sub>01</sub> = <span class="frac"><span>320</span><span>9.09<sup>2</sup></span></span> = <strong>3.87 &Omega;</strong></span>, &nbsp;
+              <span class="math">X<sub>01</sub> = <span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">8.80<sup>2</sup> &minus; 3.87<sup>2</sup></span></span> = <strong>7.90 &Omega;</strong></span>
+            </div>
+            <p><strong>(b) Full-Load Efficiency &amp; Voltage Regulation at 0.8 Lagging PF:</strong></p>
+            <div class="eq-block">
+              <span class="math">&eta;<sub>fl</sub> = <span class="frac"><span>20,000 &times; 0.8</span><span>(20,000 &times; 0.8) + 160 + 320</span></span> &times; 100 = <span class="frac"><span>16,000</span><span>16,480</span></span> &times; 100 = <strong>97.09%</strong></span>
+            </div>
+            <div class="eq-block">
+              <span class="math">% Reg = <span class="frac"><span>I<sub>1</sub>(R<sub>01</sub> cos &phi;<sub>2</sub> + X<sub>01</sub> sin &phi;<sub>2</sub>)</span><span>V<sub>1</sub></span></span> &times; 100 = <span class="frac"><span>9.09(3.87 &times; 0.8 + 7.90 &times; 0.6)</span><span>2200</span></span> &times; 100 = <span class="frac"><span>9.09(3.096 + 4.74)</span><span>2200</span></span> &times; 100 = <strong>3.24%</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Solved Numerical 6.2 (Sumpner's Test) -->
+        <div class="problem-card">
+          <span class="problem-badge">Solved Numerical 6.2 (Sumpner’s Back-to-Back Test)</span>
+          <div class="problem-statement">
+            A Sumpner’s back-to-back test is conducted on two identical 50 kVA, 1000/200 V, 50 Hz single-phase transformers. The wattmeter on the primary side reads <span class="math">800 W</span> and the wattmeter in the secondary circulating loop reads <span class="math">1300 W</span> at full-load current. Calculate the efficiency of each transformer at full load and half load at <span class="math">0.85</span> lagging power factor.
+          </div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Show Solution</button>
+          <div class="solution-body">
+            <p><strong>1. Core Loss &amp; Full-Load Copper Loss per Transformer:</strong></p>
+            <div class="eq-block">
+              <span class="math">P<sub>i</sub> = <span class="frac"><span>W<sub>1</sub></span><span>2</span></span> = <span class="frac"><span>800</span><span>2</span></span> = <strong>400 W</strong></span>
+              &nbsp;&nbsp;|&nbsp;&nbsp;
+              <span class="math">P<sub>cu,fl</sub> = <span class="frac"><span>W<sub>2</sub></span><span>2</span></span> = <span class="frac"><span>1300</span><span>2</span></span> = <strong>650 W</strong></span>
+            </div>
+            <p><strong>2. Full-Load Efficiency (<span class="math">x = 1</span>) at 0.85 PF:</strong></p>
+            <div class="eq-block">
+              <span class="math">&eta;<sub>fl</sub> = <span class="frac"><span>50,000 &times; 0.85</span><span>(50,000 &times; 0.85) + 400 + 650</span></span> &times; 100 = <span class="frac"><span>42,500</span><span>43,550</span></span> &times; 100 = <strong>97.59%</strong></span>
+            </div>
+            <p><strong>3. Half-Load Efficiency (<span class="math">x = 0.5</span>) at 0.85 PF:</strong></p>
+            <div class="eq-block">
+              <span class="math">&eta;<sub>0.5</sub> = <span class="frac"><span>0.5 &times; 50,000 &times; 0.85</span><span>(0.5 &times; 50,000 &times; 0.85) + 400 + (0.5)<sup>2</sup>(650)</span></span> &times; 100 = <span class="frac"><span>21,250</span><span>21,250 + 400 + 162.5</span></span> &times; 100 = <strong>97.42%</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Solved Numerical 6.3 (Separation of Iron Losses) -->
+        <div class="problem-card">
+          <span class="problem-badge">Solved Numerical 6.3 (Separation of Iron Losses)</span>
+          <div class="problem-statement">
+            The total core loss of a single-phase transformer is <span class="math">1500 W</span> at <span class="math">25 Hz</span> and <span class="math">3600 W</span> at <span class="math">50 Hz</span>, the applied voltage being varied proportionally with frequency so that maximum flux density <span class="math">B<sub>m</sub></span> remains constant. Calculate the hysteresis loss and eddy current loss at <span class="math">50 Hz</span>.
+          </div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Show Solution</button>
+          <div class="solution-body">
+            <p><strong>Given:</strong> Since <span class="math">V/f = constant</span> (<span class="math">B<sub>m</sub> = constant</span>), <span class="math">P<sub>i</sub> = A f + B f<sup>2</sup></span>.</p>
+            <p><strong>1. Form Two Simultaneous Equations:</strong></p>
+            <ul>
+              <li>At <span class="math">f<sub>1</sub> = 25 Hz</span>, <span class="math">P<sub>i1</sub> = 1500 W</span>:
+                <br><span class="math"><span class="frac"><span>1500</span><span>25</span></span> = A + 25 B &rArr; A + 25 B = 60</span> &nbsp;&nbsp;--- (i)
+              </li>
+              <li>At <span class="math">f<sub>2</sub> = 50 Hz</span>, <span class="math">P<sub>i2</sub> = 3600 W</span>:
+                <br><span class="math"><span class="frac"><span>3600</span><span>50</span></span> = A + 50 B &rArr; A + 50 B = 72</span> &nbsp;&nbsp;--- (ii)
+              </li>
+            </ul>
+            <p><strong>2. Solve for Constants <span class="math">A</span> and <span class="math">B</span>:</strong></p>
+            <p>Subtracting equation (i) from equation (ii):</p>
+            <div class="eq-block">
+              <span class="math">25 B = 72 &minus; 60 = 12 &rArr; B = <span class="frac"><span>12</span><span>25</span></span> = 0.48</span>
+            </div>
+            <p>Substituting <span class="math">B = 0.48</span> into (i):</p>
+            <div class="eq-block">
+              <span class="math">A = 60 &minus; 25(0.48) = 60 &minus; 12 = 48</span>
+            </div>
+            <p><strong>3. Hysteresis Loss (<span class="math">P<sub>h</sub></span>) &amp; Eddy Current Loss (<span class="math">P<sub>e</sub></span>) at <span class="math">50 Hz</span>:</strong></p>
+            <div class="eq-block">
+              <span class="math">P<sub>h</sub> = A f = 48 &times; 50 = <strong>2400 W</strong></span>
+              &nbsp;&nbsp;|&nbsp;&nbsp;
+              <span class="math">P<sub>e</sub> = B f<sup>2</sup> = 0.48 &times; 50<sup>2</sup> = 0.48 &times; 2500 = <strong>1200 W</strong></span>
+            </div>
+            <p><em>Check:</em> <span class="math">P<sub>h</sub> + P<sub>e</sub> = 2400 + 1200 = 3600 W</span> (matches given total loss at 50 Hz).</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // =========================================================================
+    // INTERACTIVE CONTROLS: THEME TOGGLE, FONT SCALING, SEARCH, TOC & DOWNLOAD
+    // =========================================================================
+    (function () {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const fontInc = document.getElementById('fontInc');
+      const fontDec = document.getElementById('fontDec');
+      const expandAllBtn = document.getElementById('expandAllBtn');
+      const downloadBtn = document.getElementById('downloadBtn');
+      const menuToggle = document.getElementById('menuToggle');
+      const sidebar = document.getElementById('sidebar');
+      const topicSearch = document.getElementById('topicSearch');
+      const progressFill = document.getElementById('progressFill');
+      const toast = document.getElementById('toast');
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toast._timer);
+        toast._timer = setTimeout(() => toast.classList.remove('show'), 2600);
+      }
+
+      // 1. Warm Light / Dark Mode Toggle
+      let currentTheme = 'light';
+      themeToggle.addEventListener('click', () => {
+        currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+        root.setAttribute('data-theme', currentTheme);
+        themeToggle.textContent = currentTheme === 'light' ? '🌙 Dark' : '☀️ Warm Light';
+      });
+
+      // 2. Adjustable Font Size Controls
+      let baseSize = 16.5;
+      fontInc.addEventListener('click', () => {
+        if (baseSize < 20.5) {
+          baseSize += 1;
+          root.style.setProperty('--base-font-size', baseSize + 'px');
+          showToast('Font size increased');
+        }
+      });
+
+      fontDec.addEventListener('click', () => {
+        if (baseSize > 13.5) {
+          baseSize -= 1;
+          root.style.setProperty('--base-font-size', baseSize + 'px');
+          showToast('Font size decreased');
+        }
+      });
+
+      // 3. Individual & Expand/Collapse All Numerical Solutions
+      window.toggleSolution = function (btn) {
+        const body = btn.nextElementSibling;
+        const isOpen = body.classList.toggle('open');
+        btn.textContent = isOpen ? 'Hide Solution' : 'Show Solution';
+      };
+
+      let allExpanded = false;
+      expandAllBtn.addEventListener('click', () => {
+        allExpanded = !allExpanded;
+        document.querySelectorAll('.solution-body').forEach(el => {
+          el.classList.toggle('open', allExpanded);
+        });
+        document.querySelectorAll('.solution-toggle').forEach(btn => {
+          btn.textContent = allExpanded ? 'Hide Solution' : 'Show Solution';
+        });
+        expandAllBtn.textContent = allExpanded ? 'Collapse All Solutions' : 'Expand All Solutions';
+      });
+
+      // 4. Mobile Sidebar Drawer
+      menuToggle.addEventListener('click', () => {
+        sidebar.classList.toggle('open');
+      });
+
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          if (window.innerWidth <= 900) {
+            sidebar.classList.remove('open');
+          }
+        });
+      });
+
+      // 5. Instant Topic & Keyword Filter
+      const sections = Array.from(document.querySelectorAll('.topic-section'));
+      const navItems = Array.from(document.querySelectorAll('.nav-item'));
+
+      topicSearch.addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        sections.forEach((sec, idx) => {
+          const text = (sec.textContent + ' ' + (sec.dataset.keywords || '')).toLowerCase();
+          const match = !q || text.includes(q);
+          sec.style.display = match ? 'block' : 'none';
+          if (navItems[idx]) {
+            navItems[idx].style.display = match ? 'block' : 'none';
+          }
+        });
+      });
+
+      // 6. Active Section Highlighting via IntersectionObserver + Scroll Progress
+      const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            navLinks.forEach(link => {
+              link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+            });
+          }
+        });
+      }, { rootMargin: '-15% 0px -65% 0px', threshold: 0.05 });
+
+      sections.forEach(sec => observer.observe(sec));
+
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        progressFill.style.width = pct + '%';
+      }, { passive: true });
+
+      // 7. One-Click Download Standalone index.html
+      downloadBtn.addEventListener('click', () => {
+        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Downloaded standalone index.html');
+      });
+    })();
+  </script>
+</body>
+</html>
